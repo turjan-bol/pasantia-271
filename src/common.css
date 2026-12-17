@@ -1,0 +1,342 @@
+/* =====================================================================
+   PIEZAS COMUNES DE LAS INVITACIONES 1/2027
+   Paleta de marca: azul marino, lima UAGRM y dorado.
+   Radios: tarjetas 24px, piezas internas 14 a 16px, botones 16px,
+   etiquetas en pildora.
+   ===================================================================== */
+:root {
+  --navy-950: #0A1626;
+  --navy-900: #0F223A;
+  --navy-800: #193251;
+  --navy-700: #23446D;
+  --navy-50: #F3F6FA;
+  --lime-600: #769D21;
+  --lime-500: #98C72B;
+  --lime-400: #A1C945;
+  --gold-700: #B8860B;
+  --gold-500: #D4AF37;
+  --gold-400: #F6E27A;
+  --gold-200: #FFF3B8;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--navy-50);
+  color: var(--navy-800);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+}
+body.is-locked { overflow: hidden; }
+
+:focus-visible {
+  outline: 3px solid var(--lime-400);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+/* Retroalimentacion al presionar */
+.press {
+  transition: transform 160ms var(--ease-out), background-color 200ms ease, box-shadow 200ms ease;
+  touch-action: manipulation;
+}
+.press:active { transform: scale(0.97); }
+
+/* Grano muy sutil sobre todo el documento (capa fija, no repinta al hacer scroll) */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* =====================================================================
+   INSIGNIA DORADA
+   ===================================================================== */
+.gold-badge {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: #3A2504;
+  background: linear-gradient(135deg, #B8860B 0%, #F6E27A 35%, #D4AF37 65%, #FFF3B8 100%);
+  box-shadow: 0 10px 24px -10px rgba(184, 134, 11, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.85), inset 0 -1px 1px rgba(92, 61, 10, 0.25);
+}
+.gold-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  animation: sheenSweep 3.8s var(--ease-in-out) infinite;
+  pointer-events: none;
+}
+@keyframes sheenSweep {
+  0% { transform: translateX(-140%) skewX(-22deg); }
+  45%, 100% { transform: translateX(260%) skewX(-22deg); }
+}
+
+/* =====================================================================
+   CAPAS DE TRANSICION
+   ===================================================================== */
+#shutter-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 45%, #FFFFFF 15%, #FFF3B8 60%, rgba(246, 226, 122, 0.85) 100%);
+  transition: opacity 180ms ease-out;
+}
+#shutter-flash.is-on { opacity: 0.9; }
+
+#curtain { position: fixed; inset: 0; z-index: 70; pointer-events: none; overflow: hidden; }
+.curtain-panel {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50.5%;
+  background: linear-gradient(160deg, #0F223A 0%, #193251 100%);
+  transition: transform 460ms var(--ease-in-out);
+  will-change: transform;
+}
+.curtain-top { top: 0; transform: translateY(-102%); border-bottom: 3px solid var(--gold-400); box-shadow: 0 8px 28px rgba(246, 226, 122, 0.4); }
+.curtain-bottom { bottom: 0; transform: translateY(102%); border-top: 3px solid var(--lime-400); box-shadow: 0 -8px 28px rgba(161, 201, 69, 0.4); }
+#curtain.is-closed .curtain-panel { transform: translateY(0); }
+
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 80; }
+
+/* =====================================================================
+   PORTADA Y CONTENIDO
+   ===================================================================== */
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  min-height: 100dvh;
+  height: 100dvh;
+  overflow: hidden;
+}
+#main { display: none; opacity: 0; transform: scale(0.985); transition: opacity 520ms ease-out, transform 700ms var(--ease-out); }
+#main.is-visible { opacity: 1; transform: none; }
+
+/* Entrada escalonada del hero */
+.hero-in {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(6px);
+  transition: opacity 600ms var(--ease-out), transform 700ms var(--ease-out), filter 600ms var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 1ms);
+}
+#main.is-entered .hero-in { opacity: 1; transform: none; filter: none; }
+
+/* Letras que suben una a una */
+.letters .ch {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.45em) rotate(4deg);
+  filter: blur(8px);
+  transition: opacity 500ms var(--ease-out), transform 700ms var(--ease-spring), filter 500ms var(--ease-out);
+  transition-delay: calc(var(--i) * 45ms + var(--base, 0ms));
+}
+.letters.is-in .ch { opacity: 1; transform: none; filter: none; }
+.letters .sp { display: inline-block; width: 0.28em; }
+
+/* Subrayado que se dibuja */
+.draw path { stroke-dasharray: 300; stroke-dashoffset: 300; transition: stroke-dashoffset 900ms var(--ease-out); transition-delay: var(--draw-delay, 0ms); }
+.is-in .draw path, .draw.is-in path, #main.is-entered .hero-draw path { stroke-dashoffset: 0; }
+
+/* Revelado al hacer scroll: titulo que sube desde una mascara */
+.mask-up { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.mask-up > span { display: inline-block; transform: translateY(105%); transition: transform 850ms var(--ease-out); }
+.is-in .mask-up > span, .mask-up.is-in > span { transform: none; }
+.mask-up.l2 > span { transition-delay: 90ms; }
+
+/* Revelado suave para bloques */
+[data-reveal="fade"] { opacity: 0; transform: translateY(16px); transition: opacity 700ms var(--ease-out), transform 800ms var(--ease-out); transition-delay: calc(var(--d, 0) * 1ms); }
+[data-reveal="fade"].is-in { opacity: 1; transform: none; }
+
+/* Hijos escalonados */
+[data-stagger] > * { opacity: 0; transform: translateY(14px) scale(0.98); transition: opacity 500ms var(--ease-out), transform 650ms var(--ease-out); }
+[data-stagger].is-in > * { opacity: 1; transform: none; }
+[data-stagger].is-in > *:nth-child(1) { transition-delay: 40ms; }
+[data-stagger].is-in > *:nth-child(2) { transition-delay: 100ms; }
+[data-stagger].is-in > *:nth-child(3) { transition-delay: 160ms; }
+[data-stagger].is-in > *:nth-child(4) { transition-delay: 220ms; }
+[data-stagger].is-in > *:nth-child(5) { transition-delay: 280ms; }
+[data-stagger].is-in > *:nth-child(6) { transition-delay: 340ms; }
+
+/* =====================================================================
+   FONDOS DE MARCA
+   ===================================================================== */
+.navy-stage {
+  background:
+    radial-gradient(circle at 16% 12%, rgba(161, 201, 69, 0.17) 0%, transparent 42%),
+    radial-gradient(circle at 88% 22%, rgba(246, 226, 122, 0.14) 0%, transparent 38%),
+    radial-gradient(circle at 80% 86%, rgba(35, 68, 109, 0.6) 0%, transparent 50%),
+    linear-gradient(165deg, #193251 0%, #0F223A 100%);
+}
+.navy-deep {
+  background:
+    radial-gradient(circle at 85% 10%, rgba(161, 201, 69, 0.13) 0%, transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(35, 68, 109, 0.55) 0%, transparent 50%),
+    linear-gradient(175deg, #0F223A 0%, #132A47 55%, #0F223A 100%);
+}
+.vip-stage {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 58%, rgba(246, 226, 122, 0.22) 0%, rgba(212, 175, 55, 0.07) 45%, transparent 70%),
+    radial-gradient(circle at 14% 18%, rgba(161, 201, 69, 0.1) 0%, transparent 40%),
+    linear-gradient(180deg, #0F223A 0%, #0A1626 100%);
+}
+.hola-gradient {
+  background: linear-gradient(105deg, #A1C945 8%, #D9F08A 50%, #FFF3B8 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.gold-text {
+  background: linear-gradient(110deg, #FFF3B8 0%, #F6E27A 45%, #D4AF37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.glass {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 24px 50px -20px rgba(0, 0, 0, 0.5);
+}
+.banner-2027 {
+  background: linear-gradient(110deg, rgba(212, 175, 55, 0.2) 0%, rgba(246, 226, 122, 0.1) 50%, rgba(161, 201, 69, 0.16) 100%);
+  border: 1px solid rgba(246, 226, 122, 0.5);
+  box-shadow: 0 12px 30px -12px rgba(212, 175, 55, 0.4), inset 0 1px 0 rgba(255, 243, 184, 0.25);
+}
+.card-shadow { box-shadow: 0 1px 0 rgba(25, 50, 81, 0.04), 0 18px 40px -24px rgba(25, 50, 81, 0.35); }
+.wave { display: block; width: 100%; }
+
+/* Flecha que invita a bajar */
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+.nudge { animation: nudge 1.6s var(--ease-in-out) infinite; }
+
+/* =====================================================================
+   ACORDEON (altura animada con grid-template-rows)
+   ===================================================================== */
+.acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 420ms var(--ease-out); }
+.acc-panel > div { overflow: hidden; }
+.acc-panel > div > * { opacity: 0; transform: translateY(-4px); transition: opacity 300ms ease, transform 400ms var(--ease-out); }
+.acc-item.is-open .acc-panel { grid-template-rows: 1fr; }
+.acc-item.is-open .acc-panel > div > * { opacity: 1; transform: none; transition-delay: 90ms; }
+.acc-caret { transition: transform 320ms var(--ease-out); }
+.acc-item.is-open .acc-caret { transform: rotate(180deg); }
+.acc-icon { transition: background-color 250ms ease, color 250ms ease, transform 400ms var(--ease-spring); }
+.acc-item.is-open .acc-icon { transform: rotate(-6deg) scale(1.06); }
+
+/* =====================================================================
+   CONTROL SEGMENTADO CON INDICADOR DESLIZANTE
+   ===================================================================== */
+.seg { position: relative; }
+.seg-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: 12px;
+  background: var(--navy-800);
+  box-shadow: 0 8px 18px -8px rgba(25, 50, 81, 0.6);
+  transition: transform 420ms var(--ease-out), width 420ms var(--ease-out);
+}
+.seg-btn { position: relative; z-index: 1; transition: color 250ms ease; }
+.seg-btn[aria-selected="true"] { color: #FFFFFF; }
+.swap { transition: opacity 260ms ease, filter 260ms ease, transform 320ms var(--ease-out); }
+.swap.is-out { opacity: 0; filter: blur(4px); transform: translateY(6px); }
+
+/* =====================================================================
+   PASE DORADO
+   ===================================================================== */
+.pass-wrap { perspective: 1100px; }
+.pass {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 30%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #B8860B 0%, #F6E27A 22%, #D4AF37 48%, #FFF3B8 74%, #B8860B 100%);
+  box-shadow:
+    0 34px 70px -18px rgba(212, 175, 55, 0.5),
+    0 16px 30px -10px rgba(0, 0, 0, 0.5),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.92),
+    inset 0 -3px 8px rgba(118, 76, 8, 0.38);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 500ms var(--ease-out);
+}
+.pass.is-tracking { transition: transform 80ms linear; }
+.pass.is-floating { animation: passFloat 6s ease-in-out infinite; }
+@keyframes passFloat {
+  0%, 100% { transform: rotateX(2deg) rotateY(-4deg) translateY(0); }
+  50% { transform: rotateX(-2deg) rotateY(4deg) translateY(-6px); }
+}
+.pass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(120deg, rgba(255, 255, 255, 0.09) 0 1px, transparent 1px 4px);
+}
+/* Brillo que sigue al dedo o al cursor */
+.pass-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.12) 28%, transparent 55%);
+  mix-blend-mode: soft-light;
+  transition: opacity 300ms ease;
+}
+.pass-sweep {
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 46%;
+  height: 140%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.16) 30%, rgba(255, 255, 255, 0.72) 50%, rgba(255, 255, 255, 0.16) 70%, transparent 100%);
+  animation: sheenSweep 4.6s var(--ease-in-out) infinite;
+}
+.pass-frame { position: absolute; inset: 11px; border-radius: 20px; border: 1px solid rgba(92, 60, 8, 0.28); pointer-events: none; }
+.lanyard {
+  width: 68px;
+  height: 13px;
+  border-radius: 999px;
+  background: #0F223A;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55), 0 1px 1px rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(138, 92, 16, 0.4);
+}
+.btn-label { display: inline-block; transition: opacity 220ms ease, filter 220ms ease, transform 260ms var(--ease-out); }
+.btn-label.is-swapping { opacity: 0; filter: blur(3px); transform: translateY(4px); }
+
+/* =====================================================================
+   PREFERENCIAS DE MOVIMIENTO
+   ===================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .lift-hover { transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out); }
+  .lift-hover:hover { transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .hero-in, .letters .ch, [data-reveal], [data-stagger] > *, .mask-up > span { filter: none !important; }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "invitaciones-pasantia-2027",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@phosphor-icons/core": "^2.1.1",
+    "tailwindcss": "^3.4.17"
+  }
+}
