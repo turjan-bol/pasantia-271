@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitación Especial • Área de Análisis de Datos (CEAN) | Economía UAGRM 1/2027</title>
+  <meta name="description" content="Invitación personal al Área de Análisis de Datos del Centro de Estadística Aplicada a Economía y Negocios (CEAN). Semestre 1/2027." />
+
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans y JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 950: '#0A1626', 900: '#0F223A', 800: '#193251', 700: '#23446D', 100: '#E5ECF4', 50: '#F3F6FA' },
+            limeuagrm: { 600: '#769D21', 500: '#98C72B', 400: '#A1C945', 100: '#EFF8DA', 50: '#F7FCEA' },
+            gold: { 700: '#B8860B', 500: '#D4AF37', 400: '#F6E27A', 200: '#FFF3B8' }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Space Grotesk', 'Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       BASE
+       ===================================================================== */
+    body {
+      background-color: #F3F6FA;
+      color: #193251;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* =====================================================================
+       PORTADA: TERMINAL DE DATOS
+       ===================================================================== */
+    #intro-cover {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      height: 100dvh;
+      width: 100%;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(161, 201, 69, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 88% 12%, rgba(246, 226, 122, 0.10) 0%, transparent 40%),
+        radial-gradient(circle at 10% 90%, rgba(35, 68, 109, 0.7) 0%, transparent 50%),
+        linear-gradient(180deg, #0F223A 0%, #0A1626 100%);
+      color: #FFFFFF;
+    }
+    .dot-grid {
+      background-image: radial-gradient(rgba(161, 201, 69, 0.22) 1px, transparent 1.2px);
+      background-size: 22px 22px;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 75%);
+      mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 75%);
+    }
+    /* Linea decorativa que se dibuja al fondo */
+    .bg-line path {
+      stroke-dasharray: 1600;
+      stroke-dashoffset: 1600;
+      animation: drawLine 3.2s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+    }
+    @keyframes drawLine { to { stroke-dashoffset: 0; } }
+
+    .terminal {
+      background: rgba(10, 22, 38, 0.72);
+      border: 1px solid rgba(161, 201, 69, 0.28);
+      box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .term-caret {
+      display: inline-block;
+      width: 8px;
+      height: 1em;
+      background: #A1C945;
+      vertical-align: -0.15em;
+      animation: caretBlink 0.9s steps(1) infinite;
+    }
+    @keyframes caretBlink {
+      0%, 50% { opacity: 1; }
+      50.01%, 100% { opacity: 0; }
+    }
+    .cover-title {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cover-title.is-in { opacity: 1; transform: translateY(0); }
+
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(161, 201, 69, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(161, 201, 69, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(161, 201, 69, 0); }
+    }
+    .live-dot { animation: pulseDot 1.6s ease-out infinite; }
+
+    @keyframes vuMeter {
+      0%, 100% { transform: scaleY(0.25); }
+      35% { transform: scaleY(0.95); }
+      65% { transform: scaleY(0.45); }
+      85% { transform: scaleY(0.82); }
+    }
+    .vu-bar { transform-origin: bottom; animation: vuMeter 0.95s ease-in-out infinite; }
+
+    /* Boton con barra de proceso */
+    #btn-abrir-invitacion .run-fill {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(161, 201, 69, 0.35), rgba(246, 226, 122, 0.35));
+      transition: width 0.5s linear;
+      pointer-events: none;
+    }
+    #btn-abrir-invitacion.is-running .run-fill { width: 100%; }
+
+    .gold-badge {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #B8860B 0%, #F6E27A 35%, #D4AF37 65%, #FFF3B8 100%);
+      box-shadow: 0 8px 20px -6px rgba(184, 134, 11, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    }
+    @keyframes badgeShimmer {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      45%, 100% { transform: translateX(240%) skewX(-22deg); }
+    }
+    .gold-badge::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+      animation: badgeShimmer 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       CAPAS DE TRANSICION
+       ===================================================================== */
+    #shutter-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      background: radial-gradient(circle at center, #FFFFFF 20%, #EFF8DA 70%, #A1C945 100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease-out;
+    }
+    #shutter-flash.flash-on { opacity: 0.85; }
+    #cinematic-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .curtain-panel {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 50.5%;
+      background: linear-gradient(160deg, #0F223A 0%, #193251 100%);
+      transition: transform 0.45s cubic-bezier(0.77, 0, 0.175, 1);
+      will-change: transform;
+      pointer-events: none;
+    }
+    #curtain-top { top: 0; transform: translateY(-102%); border-bottom: 3px solid #A1C945; box-shadow: 0 6px 24px rgba(161, 201, 69, 0.45); }
+    #curtain-bottom { bottom: 0; transform: translateY(102%); border-top: 3px solid #F6E27A; box-shadow: 0 -6px 24px rgba(246, 226, 122, 0.45); }
+    #cinematic-curtain.is-closed #curtain-top,
+    #cinematic-curtain.is-closed #curtain-bottom { transform: translateY(0%); }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 80;
+    }
+
+    /* =====================================================================
+       CONTENIDO PRINCIPAL
+       ===================================================================== */
+    #main-invitation {
+      display: none;
+      opacity: 0;
+      transform: scale(0.97);
+      transition: opacity 0.5s ease-out, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #main-invitation.is-visible { opacity: 1; transform: scale(1); }
+    .hero-stagger {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #main-invitation.hero-entered .hero-stagger { opacity: 1; transform: translateY(0); }
+    #main-invitation.hero-entered .hero-stagger-1 { transition-delay: 0.08s; }
+    #main-invitation.hero-entered .hero-stagger-2 { transition-delay: 0.18s; }
+    #main-invitation.hero-entered .hero-stagger-3 { transition-delay: 0.28s; }
+    #main-invitation.hero-entered .hero-stagger-4 { transition-delay: 0.38s; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-in { opacity: 1; transform: translateY(0); }
+
+    .navy-stage {
+      background:
+        radial-gradient(circle at 16% 14%, rgba(161, 201, 69, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(246, 226, 122, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 84% 82%, rgba(35, 68, 109, 0.55) 0%, transparent 48%),
+        linear-gradient(160deg, #193251 0%, #0F223A 100%);
+    }
+    .navy-series-stage {
+      background:
+        radial-gradient(circle at 82% 20%, rgba(161, 201, 69, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 14% 82%, rgba(35, 68, 109, 0.5) 0%, transparent 45%),
+        linear-gradient(170deg, #0F223A 0%, #193251 55%, #0F223A 100%);
+    }
+    .vip-dark-stage {
+      background:
+        radial-gradient(circle at 50% 56%, rgba(246, 226, 122, 0.24) 0%, rgba(212, 175, 55, 0.08) 36%, transparent 66%),
+        radial-gradient(circle at 16% 24%, rgba(161, 201, 69, 0.1) 0%, transparent 40%),
+        linear-gradient(180deg, #0F223A 0%, #0A1626 100%);
+    }
+    .hola-gradient {
+      background: linear-gradient(105deg, #A1C945 10%, #D9F08A 52%, #FFF3B8 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .gold-text-gradient {
+      background: linear-gradient(110deg, #FFF3B8 0%, #F6E27A 48%, #D4AF37 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .glass-navy {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .pillar-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .pillar-card:hover, .pillar-card:active {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(161, 201, 69, 0.65);
+      box-shadow: 0 12px 26px -10px rgba(161, 201, 69, 0.35);
+    }
+    .banner-2027 {
+      background: linear-gradient(110deg, rgba(212, 175, 55, 0.18) 0%, rgba(246, 226, 122, 0.12) 50%, rgba(161, 201, 69, 0.16) 100%);
+      border: 1px solid rgba(246, 226, 122, 0.55);
+      box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.35);
+    }
+
+    /* Flujo de datos en el hero */
+    @keyframes flowDash { to { stroke-dashoffset: -16; } }
+    .flow-arrow line { stroke-dasharray: 4 4; animation: flowDash 0.8s linear infinite; }
+
+    /* =====================================================================
+       PIPELINE INTERACTIVO
+       ===================================================================== */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .pipe-step {
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .pipe-step:hover { transform: translateX(2px); }
+    .pipe-step[aria-selected="true"] {
+      background: #193251;
+      border-color: #193251;
+      color: #FFFFFF;
+    }
+    .pipe-step[aria-selected="true"] .pipe-num { background: #A1C945; color: #0A1626; }
+    .pipe-step[aria-selected="true"] .pipe-sub { color: #CBD5E1; }
+    #pipe-panel { transition: opacity 0.22s ease, transform 0.22s ease; }
+    #pipe-panel.is-swapping { opacity: 0; transform: translateY(8px); }
+
+    .clean-toggle[aria-pressed="true"] { background: #193251; color: #FFFFFF; border-color: #193251; }
+    .cell-flag { background: #FEE2E2; color: #B91C1C; }
+    .cell-fixed { background: #EFF8DA; color: #3F5A0C; }
+
+    /* Grafico ilustrativo */
+    .chart-bar { transition: opacity 0.15s ease; }
+    .chart-wrap:hover .chart-bar { opacity: 0.55; }
+    .chart-wrap .chart-bar.is-hover { opacity: 1; }
+    #chart-tip {
+      pointer-events: none;
+      transition: opacity 0.12s ease;
+    }
+
+    /* =====================================================================
+       PASE DORADO 3D
+       ===================================================================== */
+    .vip-perspective { perspective: 1100px; }
+    .vip-gold-card {
+      position: relative;
+      background: linear-gradient(135deg, #B8860B 0%, #F6E27A 22%, #D4AF37 48%, #FFF3B8 74%, #B8860B 100%);
+      box-shadow:
+        0 30px 70px -12px rgba(212, 175, 55, 0.45),
+        0 14px 30px -8px rgba(0, 0, 0, 0.45),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.92),
+        inset 0 -3px 8px rgba(118, 76, 8, 0.38);
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out, box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+    .vip-gold-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(120deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 1px, transparent 1px, transparent 4px);
+      pointer-events: none;
+    }
+    .vip-inner-frame {
+      position: absolute;
+      inset: 11px;
+      border-radius: 20px;
+      border: 1px solid rgba(92, 60, 8, 0.26);
+      pointer-events: none;
+    }
+    @keyframes goldSheen {
+      0% { transform: translateX(-145%) skewX(-24deg); }
+      45%, 100% { transform: translateX(255%) skewX(-24deg); }
+    }
+    .vip-sheen {
+      position: absolute;
+      top: -20%;
+      left: 0;
+      width: 46%;
+      height: 140%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.18) 30%, rgba(255, 255, 255, 0.76) 50%, rgba(255, 255, 255, 0.18) 70%, transparent 100%);
+      animation: goldSheen 4.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .lanyard-slot {
+      width: 68px;
+      height: 13px;
+      border-radius: 9999px;
+      background: #0F223A;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55), 0 1px 1px rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(138, 92, 16, 0.4);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-limeuagrm-400 selection:text-navy-950" style="overflow: hidden;">
+
+  <div id="shutter-flash" aria-hidden="true"></div>
+  <div id="cinematic-curtain" aria-hidden="true">
+    <div id="curtain-top" class="curtain-panel"></div>
+    <div id="curtain-bottom" class="curtain-panel"></div>
+  </div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- =====================================================================
+       PORTADA: TERMINAL DE DATOS (100dvh)
+       ===================================================================== -->
+  <section id="intro-cover" aria-label="Portada de invitación" class="flex flex-col justify-between p-4 sm:p-8 select-none overflow-hidden">
+    <div class="absolute inset-0 dot-grid"></div>
+
+    <!-- Linea decorativa de fondo -->
+    <svg class="bg-line absolute inset-x-0 bottom-[14%] w-full h-40 sm:h-56 pointer-events-none opacity-40" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,170 C90,160 140,120 220,130 C300,140 340,90 420,96 C500,102 540,150 620,140 C700,130 740,70 820,64 C900,58 940,110 1020,100 C1100,90 1150,40 1230,36 C1310,32 1370,52 1440,30" fill="none" stroke="#A1C945" stroke-width="2.5" />
+    </svg>
+
+    <!-- HUD superior -->
+    <header class="relative z-10 pointer-events-none flex items-center justify-between gap-2 px-1 sm:px-6 pt-1 sm:pt-3">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-limeuagrm-400/10 border border-limeuagrm-400/40">
+          <span class="live-dot w-2 h-2 rounded-full bg-limeuagrm-400"></span>
+          <span class="font-mono text-[11px] font-bold text-limeuagrm-400 tracking-wider">CEAN • EN LÍNEA</span>
+        </span>
+      </div>
+      <span class="font-mono text-[10px] sm:text-xs font-bold text-slate-300 px-2 py-0.5 rounded bg-white/5 border border-white/10">pasantia_1_2027.csv</span>
+    </header>
+
+    <!-- Centro -->
+    <div class="relative z-50 pointer-events-auto flex flex-col items-center justify-center text-center px-1 w-full max-w-xl mx-auto">
+      <div class="gold-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-200 text-[11px] sm:text-xs font-extrabold tracking-[0.2em] uppercase text-[#3A2504] mb-5">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+        </svg>
+        <span>INVITACIÓN ESPECIAL</span>
+      </div>
+
+      <!-- Terminal -->
+      <div class="terminal w-full rounded-2xl text-left overflow-hidden">
+        <div class="flex items-center gap-1.5 px-4 py-2.5 border-b border-white/10">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#EF4444]/80"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-gold-400/80"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-limeuagrm-400/80"></span>
+          <span class="ml-2 font-mono text-[10px] sm:text-[11px] text-slate-400">cean@economia-uagrm</span>
+        </div>
+        <pre id="term-body" class="font-mono text-[11px] sm:text-[13px] leading-6 text-slate-200 px-4 py-3 min-h-[156px] whitespace-pre-wrap break-words" aria-live="polite"></pre>
+      </div>
+
+      <div id="cover-title" class="cover-title mt-6">
+        <h1 class="font-display text-5xl sm:text-6xl md:text-7xl font-black tracking-tight leading-[1.04] text-white">
+          <span class="guest-name">Rosita</span>,
+        </h1>
+        <p class="font-display text-2xl sm:text-3xl font-bold text-slate-300 mt-2 leading-snug">
+          Esto es
+          <span class="relative inline-block text-white font-extrabold">
+            para ti.
+            <svg class="absolute -bottom-2 left-0 w-full h-3 pointer-events-none" viewBox="0 0 180 14" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M3 10.5C45 3 125 2.5 177 9.5" stroke="url(#coverUnderlineGrad)" stroke-width="4.5" stroke-linecap="round" />
+              <defs>
+                <linearGradient id="coverUnderlineGrad" x1="0" y1="0" x2="180" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#A1C945" />
+                  <stop offset="0.55" stop-color="#F6E27A" />
+                  <stop offset="1" stop-color="#D4AF37" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+        </p>
+      </div>
+
+      <button id="btn-abrir-invitacion" type="button"
+        style="position: relative; z-index: 50; pointer-events: auto; cursor: pointer;"
+        class="mt-8 group relative overflow-hidden inline-flex items-center gap-3.5 px-8 py-4 rounded-2xl bg-limeuagrm-400 hover:bg-limeuagrm-500 text-navy-950 font-extrabold text-base sm:text-lg shadow-xl shadow-limeuagrm-400/20 transition-all transform hover:-translate-y-0.5 active:scale-95">
+        <span class="run-fill"></span>
+        <span class="relative w-8 h-8 rounded-full bg-navy-950 text-limeuagrm-400 flex items-center justify-center transition-transform group-hover:scale-110">
+          <svg class="w-3.5 h-3.5 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        </span>
+        <span id="run-label" class="relative">Ejecutar invitación</span>
+      </button>
+    </div>
+
+    <!-- HUD inferior -->
+    <footer class="relative z-10 pointer-events-none flex items-center justify-between gap-3 px-1 sm:px-6 pb-1 sm:pb-3 font-mono text-[10px] sm:text-xs font-semibold text-slate-400">
+      <div class="flex items-center gap-3">
+        <div class="flex items-end gap-1 h-4" aria-hidden="true">
+          <span class="vu-bar w-1 h-full bg-limeuagrm-400 rounded-full" style="animation-delay: 0s;"></span>
+          <span class="vu-bar w-1 h-full bg-gold-400 rounded-full" style="animation-delay: 0.16s;"></span>
+          <span class="vu-bar w-1 h-full bg-limeuagrm-500 rounded-full" style="animation-delay: 0.32s;"></span>
+          <span class="vu-bar w-1 h-full bg-gold-500 rounded-full" style="animation-delay: 0.1s;"></span>
+        </div>
+        <span class="tracking-wider text-slate-300 font-bold">FILAS 1 • COLUMNAS 3</span>
+      </div>
+      <span class="font-mono text-[10px] sm:text-xs font-extrabold tracking-[0.2em] uppercase text-limeuagrm-400">ANÁLISIS DE DATOS</span>
+    </footer>
+  </section>
+
+  <!-- =====================================================================
+       CONTENIDO PRINCIPAL
+       ===================================================================== -->
+  <main id="main-invitation">
+
+    <nav class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
+      <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-limeuagrm-400 shrink-0"></span>
+          <span class="text-xs sm:text-sm font-extrabold tracking-wide text-navy-800 truncate">
+            Área de Análisis de Datos • CEAN • Economía UAGRM
+          </span>
+        </div>
+        <button id="btn-ver-portada" type="button" class="shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-navy-50 hover:bg-navy-100 border border-slate-200 text-xs font-bold text-navy-800 transition-colors cursor-pointer">
+          <svg class="w-4 h-4 text-limeuagrm-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+          <span>Ver portada</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ===================================================================
+         BLOQUE 1: HERO
+         =================================================================== -->
+    <section class="navy-stage relative text-white overflow-hidden">
+      <div class="relative z-10 max-w-4xl mx-auto px-4 pt-12 pb-20 sm:pt-16 sm:pb-24 text-center">
+
+        <div class="hero-stagger hero-stagger-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-gold-400/45 text-gold-200 text-[11px] sm:text-xs font-extrabold tracking-[0.16em] uppercase">
+          <svg class="w-3.5 h-3.5 text-gold-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+          </svg>
+          <span>DIRECCIÓN DE CARRERA DE ECONOMÍA • SEMESTRE 1/2027</span>
+        </div>
+
+        <h1 class="hero-stagger hero-stagger-2 font-display text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.06] mt-6">
+          <span class="hola-gradient">Hola <span class="guest-name">Rosita</span></span>
+        </h1>
+
+        <div class="hero-stagger hero-stagger-2 flex justify-center mt-3">
+          <svg class="w-40 sm:w-52 h-3" viewBox="0 0 220 12" fill="none" aria-hidden="true">
+            <path d="M4 8.5C58 2.5 162 2.5 216 8.5" stroke="url(#holaAccent)" stroke-width="3.5" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="holaAccent" x1="0" y1="0" x2="220" y2="0" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#A1C945" stop-opacity="0.2" />
+                <stop offset="0.5" stop-color="#A1C945" />
+                <stop offset="1" stop-color="#F6E27A" stop-opacity="0.3" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="hero-stagger hero-stagger-3 mt-9 max-w-2xl mx-auto space-y-6">
+
+          <div class="px-2">
+            <p class="text-sm sm:text-base text-sky-200/90 font-medium tracking-wide">
+              En Dirección de Carrera de Economía seguimos creciendo y mejorando;
+            </p>
+            <p class="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-snug mt-2">
+              ¡Y queremos que
+              <span class="relative inline-block text-limeuagrm-400">
+                formes parte
+                <svg class="absolute -bottom-1.5 left-0 w-full h-2.5 pointer-events-none" viewBox="0 0 200 10" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M3 7.5C55 2 145 2 197 7" stroke="url(#hookUnderline)" stroke-width="3.5" stroke-linecap="round" />
+                  <defs>
+                    <linearGradient id="hookUnderline" x1="0" y1="0" x2="200" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#A1C945" />
+                      <stop offset="1" stop-color="#F6E27A" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </span>
+              de esta nueva etapa!
+            </p>
+          </div>
+
+          <!-- Tarjeta CEAN -->
+          <div class="glass-navy relative rounded-3xl p-6 sm:p-7 text-left border-l-4 border-l-limeuagrm-400 shadow-2xl shadow-black/25">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+              <div class="inline-flex items-center gap-2 text-limeuagrm-400 text-[11px] sm:text-xs font-extrabold tracking-[0.16em] uppercase">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 3v18h18"></path>
+                  <rect x="7" y="12" width="3" height="6" fill="currentColor" fill-opacity="0.3"></rect>
+                  <rect x="12" y="8" width="3" height="10" fill="currentColor" fill-opacity="0.3"></rect>
+                  <rect x="17" y="5" width="3" height="13" fill="currentColor" fill-opacity="0.3"></rect>
+                </svg>
+                <span>ÁREA DE ANÁLISIS DE DATOS • CEAN</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-limeuagrm-400/20 border border-limeuagrm-400/40 text-limeuagrm-400 text-[10px] font-extrabold tracking-widest uppercase">
+                SEMESTRE 1/2027
+              </span>
+            </div>
+
+            <p class="text-sm sm:text-base text-slate-200 leading-relaxed font-medium">
+              El área forma parte del <strong class="text-white font-extrabold">Centro de Estadística Aplicada a Economía y Negocios (CEAN)</strong>, una iniciativa de Dirección de Carrera para <strong class="text-limeuagrm-400 font-bold">recopilar, procesar, analizar y difundir</strong> estadísticas locales y nacionales de relevancia. Trabajarás junto a <strong class="text-white font-bold">docentes y estudiantes responsables del Centro</strong>.
+            </p>
+
+            <!-- Flujo de datos -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-4 pt-3.5 border-t border-white/10">
+              <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-white">Recopilar</span>
+              <svg class="flow-arrow w-5 h-3 text-limeuagrm-400" viewBox="0 0 20 12" aria-hidden="true"><line x1="1" y1="6" x2="15" y2="6" stroke="currentColor" stroke-width="2" /><path d="M14 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-white">Procesar</span>
+              <svg class="flow-arrow w-5 h-3 text-limeuagrm-400" viewBox="0 0 20 12" aria-hidden="true"><line x1="1" y1="6" x2="15" y2="6" stroke="currentColor" stroke-width="2" /><path d="M14 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-white">Analizar</span>
+              <svg class="flow-arrow w-5 h-3 text-limeuagrm-400" viewBox="0 0 20 12" aria-hidden="true"><line x1="1" y1="6" x2="15" y2="6" stroke="currentColor" stroke-width="2" /><path d="M14 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span class="px-3 py-1.5 rounded-full bg-limeuagrm-400 text-navy-950 text-xs font-extrabold">Difundir</span>
+            </div>
+          </div>
+
+          <!-- Indicadores del programa -->
+          <div class="pt-1">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="pillar-card rounded-2xl px-4 py-4 text-center cursor-default">
+                <div class="font-mono text-4xl font-bold text-limeuagrm-400 leading-none"><span class="count-up" data-to="1">0</span></div>
+                <p class="font-display text-sm font-bold text-white mt-2">semestre</p>
+                <p class="text-[11px] text-slate-300 mt-0.5">con opción a uno más</p>
+              </div>
+              <div class="pillar-card rounded-2xl px-4 py-4 text-center cursor-default">
+                <div class="font-mono text-4xl font-bold text-gold-400 leading-none"><span class="count-up" data-to="5">0</span></div>
+                <p class="font-display text-sm font-bold text-white mt-2">ejes de capacitación</p>
+                <p class="text-[11px] text-slate-300 mt-0.5">de Excel a Power BI</p>
+              </div>
+              <div class="pillar-card rounded-2xl px-4 py-4 text-center cursor-default">
+                <div class="font-mono text-4xl font-bold text-limeuagrm-400 leading-none"><span class="count-up" data-to="0" data-from="9">9</span></div>
+                <p class="font-display text-sm font-bold text-white mt-2">experiencia previa</p>
+                <p class="text-[11px] text-slate-300 mt-0.5">no se exige</p>
+              </div>
+            </div>
+
+            <p class="text-sm sm:text-base font-semibold text-slate-200 mt-4">
+              Queremos tu curiosidad, tu precisión y tus ganas de aprender con nosotros.
+            </p>
+
+            <div class="banner-2027 inline-flex items-center gap-2.5 px-5 py-2.5 rounded-2xl mt-4">
+              <svg class="w-5 h-5 text-gold-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" fill="currentColor" fill-opacity="0.2"></path>
+                <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" fill="currentColor" fill-opacity="0.14"></path>
+                <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+                <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+              </svg>
+              <span class="font-display text-base sm:text-lg font-bold gold-text-gradient tracking-wide">
+                ¡Empecemos este 2027 en equipo!
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stagger hero-stagger-4 mt-9">
+          <a href="#pipeline" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-limeuagrm-400 hover:bg-limeuagrm-500 text-navy-950 text-xs sm:text-sm font-extrabold shadow-lg shadow-limeuagrm-400/20 transition-all transform hover:-translate-y-0.5">
+            <span>Mira lo que harás en el Centro</span>
+            <svg class="w-4 h-4 animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="relative w-full leading-none -mb-px pointer-events-none">
+        <svg class="w-full h-12 sm:h-16 md:h-20" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="rgba(161, 201, 69, 0.25)" d="M0,48 C280,120 560,0 900,64 C1140,108 1320,76 1440,48 L1440,120 L0,120 Z"></path>
+          <path fill="#F3F6FA" d="M0,74 C320,12 640,118 980,58 C1200,20 1350,58 1440,78 L1440,120 L0,120 Z"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BLOQUE 2: PIPELINE INTERACTIVO (QUE HARAS)
+         =================================================================== -->
+    <section id="pipeline" class="bg-navy-50 py-14 sm:py-16 px-4">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal text-center max-w-2xl mx-auto mb-8">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-navy-800 text-limeuagrm-400 text-[11px] font-extrabold tracking-[0.18em] uppercase">
+            ¿QUÉ HARÁS?
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-800 tracking-tight mt-3 leading-tight">
+            Del dato crudo al
+            <span class="relative inline-block">
+              tablero
+              <svg class="absolute -bottom-1.5 left-0 w-full h-3 pointer-events-none" viewBox="0 0 220 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M3 9C55 2.5 165 2.5 217 8.5" stroke="#A1C945" stroke-width="4.5" stroke-linecap="round" />
+              </svg>
+            </span>
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-4">Toca cada paso del proceso para ver cómo será tu trabajo.</p>
+        </div>
+
+        <div class="reveal bg-white rounded-3xl border border-slate-200/90 shadow-md shadow-navy-800/5 overflow-hidden grid grid-cols-1 md:grid-cols-5">
+          <div class="md:col-span-2 p-4 sm:p-5 bg-navy-50/50 border-b md:border-b-0 md:border-r border-slate-100">
+            <div id="pipe-steps" class="relative flex md:flex-col gap-2 overflow-x-auto no-scrollbar" role="tablist" aria-label="Pasos del proceso de datos">
+              <!-- Generado por JS -->
+            </div>
+          </div>
+          <div id="pipe-panel" class="md:col-span-3 p-6 sm:p-8" role="tabpanel" aria-live="polite">
+            <!-- Generado por JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BLOQUE 3: CAPACITACION
+         =================================================================== -->
+    <section class="bg-navy-50 pb-14 sm:pb-16 px-4">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-md shadow-navy-800/5 relative overflow-hidden">
+          <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-navy-800 via-limeuagrm-400 to-gold-500"></div>
+
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-limeuagrm-100 text-limeuagrm-600 text-[11px] font-extrabold uppercase tracking-wider">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 10L12 5 2 10l10 5 10-5z" fill="currentColor" fill-opacity="0.16"></path>
+                  <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"></path>
+                </svg>
+                Capacitación
+              </span>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-navy-800 mt-2">Herramientas que vas a dominar</h3>
+            </div>
+            <p class="text-xs font-semibold text-slate-500">Toca cada tarjeta para ver más detalle</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <!-- Excel -->
+            <div class="cert-card rounded-2xl p-5 border-2 border-slate-200 hover:border-navy-800 bg-navy-50/60 transition-all cursor-pointer" role="button" tabindex="0" aria-expanded="false">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#107C41] flex items-center justify-center shadow-sm" title="Excel">
+                  <svg class="w-7 h-7" viewBox="0 0 32 32" aria-label="Icono de Excel">
+                    <rect x="5" y="6" width="22" height="20" rx="2" fill="#FFFFFF" fill-opacity="0.16" />
+                    <path d="M10 10l12 12M22 10L10 22" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <h4 class="font-display text-lg font-extrabold text-navy-800 leading-snug">Excel aplicado al análisis de datos</h4>
+              </div>
+              <div class="cert-detail hidden mt-4 pt-3.5 border-t border-slate-200/90 text-sm text-slate-600 leading-relaxed">
+                Organizarás bases, usarás fórmulas y resumirás información para analizar datos con orden y rapidez.
+              </div>
+              <div class="mt-4 flex items-center gap-1.5 text-xs font-extrabold text-navy-800">
+                <span class="cert-toggle-text">Ver qué aprenderás</span>
+                <svg class="cert-chevron w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </div>
+            </div>
+
+            <!-- Limpieza -->
+            <div class="cert-card rounded-2xl p-5 border-2 border-slate-200 hover:border-navy-800 bg-navy-50/60 transition-all cursor-pointer" role="button" tabindex="0" aria-expanded="false">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 shrink-0 rounded-2xl bg-navy-800 text-limeuagrm-400 flex items-center justify-center">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="currentColor" fill-opacity="0.14"></path>
+                    <path d="M9 12l2 2 4-4"></path>
+                  </svg>
+                </div>
+                <h4 class="font-display text-lg font-extrabold text-navy-800 leading-snug">Limpieza y control de calidad de datos</h4>
+              </div>
+              <div class="cert-detail hidden mt-4 pt-3.5 border-t border-slate-200/90 text-sm text-slate-600 leading-relaxed">
+                Detectarás errores, duplicados y vacíos, y dejarás cada base lista y confiable para el análisis.
+              </div>
+              <div class="mt-4 flex items-center gap-1.5 text-xs font-extrabold text-navy-800">
+                <span class="cert-toggle-text">Ver qué aprenderás</span>
+                <svg class="cert-chevron w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </div>
+            </div>
+
+            <!-- Power BI -->
+            <div class="cert-card rounded-2xl p-5 border-2 border-slate-200 hover:border-navy-800 bg-navy-50/60 transition-all cursor-pointer" role="button" tabindex="0" aria-expanded="false">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 shrink-0 rounded-2xl bg-[#1F1F1F] flex items-center justify-center shadow-sm" title="Power BI">
+                  <svg class="w-7 h-7" viewBox="0 0 32 32" aria-label="Icono de Power BI">
+                    <rect x="6" y="16" width="5" height="10" rx="1.5" fill="#F2C811" fill-opacity="0.65" />
+                    <rect x="13.5" y="10" width="5" height="16" rx="1.5" fill="#F2C811" fill-opacity="0.85" />
+                    <rect x="21" y="5" width="5" height="21" rx="1.5" fill="#F2C811" />
+                  </svg>
+                </div>
+                <h4 class="font-display text-lg font-extrabold text-navy-800 leading-snug">Power BI para visualización y tableros</h4>
+              </div>
+              <div class="cert-detail hidden mt-4 pt-3.5 border-t border-slate-200/90 text-sm text-slate-600 leading-relaxed">
+                Construirás visualizaciones y tableros interactivos de indicadores económicos.
+              </div>
+              <div class="mt-4 flex items-center gap-1.5 text-xs font-extrabold text-navy-800">
+                <span class="cert-toggle-text">Ver qué aprenderás</span>
+                <svg class="cert-chevron w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </div>
+            </div>
+
+            <!-- IA -->
+            <div class="cert-card rounded-2xl p-5 border-2 border-slate-200 hover:border-navy-800 bg-navy-50/60 transition-all cursor-pointer" role="button" tabindex="0" aria-expanded="false">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 shrink-0 rounded-2xl bg-gold-200 text-[#5C3D0A] flex items-center justify-center">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="currentColor" fill-opacity="0.18"></path>
+                  </svg>
+                </div>
+                <h4 class="font-display text-lg font-extrabold text-navy-800 leading-snug">Inteligencia artificial aplicada al análisis de datos</h4>
+              </div>
+              <div class="cert-detail hidden mt-4 pt-3.5 border-t border-slate-200/90 text-sm text-slate-600 leading-relaxed">
+                Usarás herramientas de inteligencia artificial con criterio para agilizar el procesamiento y el análisis de datos.
+              </div>
+              <div class="mt-4 flex items-center gap-1.5 text-xs font-extrabold text-navy-800">
+                <span class="cert-toggle-text">Ver qué aprenderás</span>
+                <svg class="cert-chevron w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </div>
+            </div>
+
+            <!-- Fuentes oficiales -->
+            <div class="cert-card md:col-span-2 rounded-2xl p-5 border-2 border-slate-200 hover:border-navy-800 bg-navy-50/60 transition-all cursor-pointer" role="button" tabindex="0" aria-expanded="false">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 shrink-0 rounded-2xl bg-limeuagrm-400 text-navy-950 flex items-center justify-center">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 21h18"></path>
+                    <path d="M5 21V10"></path>
+                    <path d="M9 21V10"></path>
+                    <path d="M15 21V10"></path>
+                    <path d="M19 21V10"></path>
+                    <path d="M2 10h20L12 3 2 10z" fill="currentColor" fill-opacity="0.16"></path>
+                  </svg>
+                </div>
+                <h4 class="font-display text-lg font-extrabold text-navy-800 leading-snug">Fuentes estadísticas oficiales y lectura de indicadores económicos</h4>
+              </div>
+              <div class="cert-detail hidden mt-4 pt-3.5 border-t border-slate-200/90 text-sm text-slate-600 leading-relaxed">
+                Sabrás dónde encontrar las estadísticas oficiales y cómo leer e interpretar los indicadores económicos.
+              </div>
+              <div class="mt-4 flex items-center gap-1.5 text-xs font-extrabold text-navy-800">
+                <span class="cert-toggle-text">Ver qué aprenderás</span>
+                <svg class="cert-chevron w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BLOQUE 4: QUE RECIBIRAS
+         =================================================================== -->
+    <section class="navy-series-stage relative text-white overflow-hidden">
+      <div class="relative w-full leading-none -mt-px pointer-events-none">
+        <svg class="w-full h-12 sm:h-16" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="#F3F6FA" d="M0,0 L1440,0 L1440,36 C1180,96 860,12 520,66 C280,104 110,72 0,40 Z"></path>
+        </svg>
+      </div>
+
+      <div class="max-w-5xl mx-auto px-4 pt-6 pb-12 sm:pt-8 sm:pb-14">
+        <div class="reveal text-center max-w-2xl mx-auto mb-8">
+          <span class="inline-block px-3 py-1 rounded-full bg-limeuagrm-400/15 border border-limeuagrm-400/35 text-limeuagrm-400 text-[11px] font-extrabold tracking-[0.18em] uppercase">
+            LO QUE TE LLEVAS
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-2.5">
+            ¿Qué
+            <span class="relative inline-block text-limeuagrm-400">
+              recibirás?
+              <svg class="absolute -bottom-1.5 left-0 w-full h-2.5 pointer-events-none" viewBox="0 0 180 10" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M2 7.5C45 2 135 2 178 7" stroke="#A1C945" stroke-width="3.5" stroke-linecap="round" />
+              </svg>
+            </span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <article class="reveal bg-white text-navy-800 rounded-3xl p-6 shadow-lg shadow-black/25 relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1.5 bg-gold-500"></div>
+            <div class="w-12 h-12 rounded-2xl bg-gold-200 text-[#5C3D0A] flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="6" fill="currentColor" fill-opacity="0.16"></circle>
+                <path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"></path>
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-extrabold">Certificado de pasantía</h3>
+            <p class="text-slate-600 text-sm mt-2 leading-relaxed">En el Área de Análisis de Datos de la Dirección de Carrera de Economía.</p>
+          </article>
+
+          <article class="reveal bg-white text-navy-800 rounded-3xl p-6 shadow-lg shadow-black/25 relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1.5 bg-limeuagrm-400"></div>
+            <div class="w-12 h-12 rounded-2xl bg-limeuagrm-400 text-navy-950 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="7" width="20" height="14" rx="2" fill="currentColor" fill-opacity="0.14"></rect>
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-extrabold">Experiencia práctica</h3>
+            <p class="text-slate-600 text-sm mt-2 leading-relaxed">Con herramientas que hoy demanda el mercado laboral.</p>
+          </article>
+
+          <article class="reveal bg-white text-navy-800 rounded-3xl p-6 shadow-lg shadow-black/25 relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1.5 bg-navy-800"></div>
+            <div class="w-12 h-12 rounded-2xl bg-navy-800 text-limeuagrm-400 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" fill="currentColor" fill-opacity="0.14"></path>
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-extrabold">Tu nombre en lo que publiques</h3>
+            <p class="text-slate-600 text-sm mt-2 leading-relaxed">Participación con autoría o colaboración en los productos que publique el Centro.</p>
+            <div class="mt-4 rounded-xl border border-slate-200 bg-navy-50 px-3.5 py-2.5">
+              <p class="font-mono text-[10px] font-bold tracking-[0.12em] uppercase text-slate-500">CEAN • Créditos</p>
+              <p class="text-sm text-navy-800 mt-0.5">Elaborado por: <strong class="guest-name">Rosita</strong></p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="relative w-full leading-none -mb-px pointer-events-none">
+        <svg class="w-full h-12 sm:h-16" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="rgba(161, 201, 69, 0.22)" d="M0,38 C320,96 660,10 1020,62 C1220,90 1350,62 1440,42 L1440,100 L0,100 Z"></path>
+          <path fill="#F3F6FA" d="M0,62 C360,10 720,98 1080,46 C1260,20 1370,48 1440,66 L1440,100 L0,100 Z"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BLOQUE 5: CONDICIONES GENERALES
+         =================================================================== -->
+    <section class="bg-navy-50 py-12 sm:py-16 px-4">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal text-center max-w-2xl mx-auto mb-9">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-limeuagrm-100 border border-limeuagrm-400/50 text-limeuagrm-600 text-[11px] font-extrabold tracking-[0.18em] uppercase">
+            CONDICIONES GENERALES
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-800 tracking-tight mt-2.5">Lo que necesitas saber</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="reveal bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-navy-800 text-limeuagrm-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity="0.14"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <p class="font-mono text-[11px] font-bold tracking-[0.14em] uppercase text-slate-500">Duración</p>
+            <p class="font-display text-lg font-extrabold text-navy-800 mt-1">Un semestre</p>
+            <p class="text-sm text-slate-600 mt-1.5">Con la opción de continuar uno más.</p>
+          </div>
+          <div class="reveal bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-limeuagrm-400 text-navy-950 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z" fill="currentColor" fill-opacity="0.16"></path>
+              </svg>
+            </div>
+            <p class="font-mono text-[11px] font-bold tracking-[0.14em] uppercase text-slate-500">Requisitos</p>
+            <p class="font-display text-lg font-extrabold text-navy-800 mt-1">Interés y tiempo</p>
+            <p class="text-sm text-slate-600 mt-1.5">Interés en el área y disponibilidad de tiempo. No se exige experiencia previa.</p>
+          </div>
+          <div class="reveal bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-gold-200 text-[#5C3D0A] flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="M12 5l7 7-7 7"></path>
+              </svg>
+            </div>
+            <p class="font-mono text-[11px] font-bold tracking-[0.14em] uppercase text-slate-500">Inicio</p>
+            <p class="font-display text-lg font-extrabold text-navy-800 mt-1">Capacitación e inducción</p>
+            <p class="text-sm text-slate-600 mt-1.5">Antes del comienzo de clases.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BLOQUE 6: CIERRE Y PASE DORADO
+         =================================================================== -->
+    <section id="pase" class="vip-dark-stage relative text-white overflow-hidden">
+      <div class="relative w-full leading-none -mt-px pointer-events-none">
+        <svg class="w-full h-12 sm:h-16" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="#F3F6FA" d="M0,0 L1440,0 L1440,40 C1160,96 820,14 480,68 C250,104 90,72 0,44 Z"></path>
+        </svg>
+      </div>
+
+      <div class="max-w-md mx-auto px-4 pt-8 pb-16 sm:pt-10 sm:pb-20">
+        <div class="text-center mb-9">
+          <h2 class="font-display text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+            <span class="guest-name">Rosita</span>, los datos
+            <span class="relative inline-block gold-text-gradient">
+              te esperan.
+              <svg class="absolute -bottom-2 left-0 w-full h-3 pointer-events-none" viewBox="0 0 150 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M3 9C40 2.5 110 2.5 147 8.5" stroke="#F6E27A" stroke-width="4.5" stroke-linecap="round" />
+              </svg>
+            </span>
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base font-medium mt-4">Nos encantaría tenerte en el equipo desde el primer día.</p>
+        </div>
+
+        <div class="vip-perspective">
+          <div id="vip-card" class="vip-gold-card rounded-[28px] p-6 sm:p-8 border border-gold-200/95">
+            <div class="vip-inner-frame"></div>
+            <div class="vip-sheen"></div>
+
+            <div class="flex justify-center mb-5 relative z-10">
+              <div class="lanyard-slot"></div>
+            </div>
+
+            <div class="relative z-10 flex items-center justify-between gap-2 pb-3.5 border-b border-[#5C3D0A]/25">
+              <span class="inline-flex items-center gap-1.5 font-mono text-xs font-extrabold tracking-[0.14em] text-[#3A2504] uppercase">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 3v18h18"></path>
+                  <path d="M7 15l4-4 3 3 5-6"></path>
+                </svg>
+                <span>PASE DE ANALISTA</span>
+              </span>
+              <span class="px-2.5 py-0.5 rounded bg-[#3A2504]/10 font-mono text-[11px] font-extrabold text-[#3A2504]">1/2027</span>
+            </div>
+
+            <div class="relative z-10 pt-7 pb-5 text-center">
+              <h3 class="font-display text-4xl sm:text-5xl font-black uppercase text-[#1E1403] tracking-tight drop-shadow-[0_1px_0_rgba(255,255,255,0.7)] break-words">
+                <span class="guest-name">Rosita</span>
+              </h3>
+              <p class="text-xs sm:text-sm font-extrabold text-[#3A2504] tracking-[0.1em] uppercase mt-3">ANÁLISIS DE DATOS • CEAN</p>
+              <p class="text-[11px] sm:text-xs font-bold text-[#5C3D0A] mt-1">Dirección de Carrera de Economía • UAGRM</p>
+              <!-- Codigo de barras generado a partir del nombre -->
+              <svg id="pass-barcode" class="w-48 h-10 mx-auto mt-4" viewBox="0 0 192 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+            </div>
+
+            <div class="relative z-10 pt-4 border-t border-[#5C3D0A]/25">
+              <button id="btn-aceptar-invitacion" type="button"
+                class="w-full py-4 px-6 rounded-2xl bg-navy-950 hover:bg-navy-800 text-white font-extrabold text-base sm:text-lg tracking-wide shadow-xl shadow-[#3D2806]/35 border border-white/15 transition-all transform active:scale-95 flex items-center justify-center gap-2.5 cursor-pointer">
+                <svg class="w-5 h-5 text-limeuagrm-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.031 2C6.504 2 2 6.486 2 12c0 1.766.463 3.49 1.342 5.01L2 22l5.125-1.339A10.02 10.02 0 0 0 12.031 22C17.558 22 22 17.514 22 12S17.558 2 12.031 2zm5.826 14.122c-.244.687-1.425 1.314-1.972 1.396-.498.074-1.147.105-1.852-.117-.428-.135-.978-.317-1.682-.62-2.96-1.277-4.892-4.268-5.04-4.464-.148-.196-1.203-1.6-1.203-3.053 0-1.453.761-2.167 1.031-2.463.27-.295.59-.369.786-.369.196 0 .393.002.565.01.181.009.424-.069.663.505.245.59.835 2.04.909 2.188.074.148.123.32.025.516-.098.197-.147.32-.295.492-.147.172-.31.384-.442.516-.148.148-.301.309-.13.604.172.295.764 1.26 1.64 2.04 1.126 1.003 2.075 1.314 2.37 1.462.295.147.467.123.639-.074.172-.196.737-.86.933-1.155.197-.295.393-.246.663-.148.27.099 1.72.811 2.015.959.295.147.492.221.565.344.074.123.074.713-.17 1.4z" />
+                </svg>
+                <span id="accept-btn-text">Aceptar invitación</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p class="flex items-center justify-center gap-1.5 text-center text-xs text-slate-300 mt-6">
+          <svg class="w-3.5 h-3.5 text-gold-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="currentColor" fill-opacity="0.14"></path>
+          </svg>
+          <span>
+            Si tienes dudas o consultas, puedes escribir al
+            <a href="https://wa.me/59175411570" target="_blank" rel="noopener noreferrer" class="font-bold text-gold-200 underline underline-offset-2 hover:text-limeuagrm-400 transition-colors">75411570</a>
+          </span>
+        </p>
+      </div>
+
+      <footer class="border-t border-white/10 py-5 px-4 text-center">
+        <p class="text-xs font-semibold text-slate-400 tracking-wide">Dirección de Carrera de Economía • FCEE • UAGRM</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       JAVASCRIPT
+       ===================================================================== -->
+  <script>
+    (function () {
+      const WHATSAPP_NUMBER = "59175411570";
+      const DEFAULT_NAME = "Rosita";
+      const AREA_NAME = "Área de Análisis de Datos (CEAN)";
+      const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let guestName = DEFAULT_NAME;
+      let isTransitioning = false;
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+      }
+
+      // 1. Nombre por URL (?nombre=Nombre)
+      function initGuestName() {
+        try {
+          const raw = new URLSearchParams(window.location.search).get("nombre");
+          if (raw && raw.trim().length > 0) {
+            const clean = raw.trim().slice(0, 32);
+            guestName = clean.charAt(0).toUpperCase() + clean.slice(1);
+          }
+        } catch (err) {
+          guestName = DEFAULT_NAME;
+        }
+        document.querySelectorAll(".guest-name").forEach((el) => { el.textContent = guestName; });
+        document.title = guestName + ", invitación especial • " + AREA_NAME + " | Economía UAGRM 1/2027";
+      }
+
+      // 2. Terminal de la portada
+      function initTerminal() {
+        const body = document.getElementById("term-body");
+        const title = document.getElementById("cover-title");
+        if (!body) return;
+
+        const lines = [
+          { t: "cmd", s: 'cargar("pasantia_1_2027.csv")' },
+          { t: "out", s: "  1 registro encontrado" },
+          { t: "cmd", s: 'filtrar(area == "Análisis de Datos")' },
+          { t: "cmd", s: 'invitar(nombre = "' + guestName + '")' },
+          { t: "ok", s: "  [OK] invitación lista" }
+        ];
+
+        function lineHTML(l, text) {
+          if (l.t === "cmd") return '<span class="text-limeuagrm-400">&gt;</span> <span class="text-white">' + esc(text) + "</span>";
+          if (l.t === "ok") return '<span class="text-limeuagrm-400 font-bold">' + esc(text) + "</span>";
+          return '<span class="text-slate-400">' + esc(text) + "</span>";
+        }
+
+        if (REDUCED_MOTION) {
+          body.innerHTML = lines.map((l) => lineHTML(l, l.s)).join("\n");
+          if (title) title.classList.add("is-in");
+          return;
+        }
+
+        let li = 0;
+        let ci = 0;
+        const done = [];
+        function step() {
+          if (li >= lines.length) {
+            body.innerHTML = done.join("\n") + '\n<span class="text-limeuagrm-400">&gt;</span> <span class="term-caret"></span>';
+            if (title) title.classList.add("is-in");
+            return;
+          }
+          const l = lines[li];
+          if (l.t !== "cmd") {
+            done.push(lineHTML(l, l.s));
+            li++;
+            body.innerHTML = done.join("\n");
+            setTimeout(step, 160);
+            return;
+          }
+          ci++;
+          body.innerHTML = (done.length ? done.join("\n") + "\n" : "") + lineHTML(l, l.s.slice(0, ci)) + '<span class="term-caret"></span>';
+          if (ci >= l.s.length) {
+            done.push(lineHTML(l, l.s));
+            li++;
+            ci = 0;
+            setTimeout(step, 170);
+          } else {
+            setTimeout(step, 12 + Math.random() * 18);
+          }
+        }
+        setTimeout(step, 300);
+      }
+
+      // 3. Transicion de apertura: proceso + flash + cortina
+      function initCoverTransition() {
+        const cover = document.getElementById("intro-cover");
+        const main = document.getElementById("main-invitation");
+        const flash = document.getElementById("shutter-flash");
+        const curtain = document.getElementById("cinematic-curtain");
+        const openBtn = document.getElementById("btn-abrir-invitacion");
+        const runLabel = document.getElementById("run-label");
+        const replayBtn = document.getElementById("btn-ver-portada");
+        if (!cover || !main || !openBtn) return;
+
+        openBtn.addEventListener("click", () => {
+          if (isTransitioning) return;
+          isTransitioning = true;
+
+          // 0 a 500 ms: barra de proceso dentro del boton
+          openBtn.classList.add("is-running");
+          const t0 = performance.now();
+          const timer = setInterval(() => {
+            const p = Math.min(100, Math.round(((performance.now() - t0) / 500) * 100));
+            if (runLabel) runLabel.textContent = "Procesando " + p + "%";
+            if (p >= 100) clearInterval(timer);
+          }, 30);
+
+          setTimeout(() => {
+            if (flash) {
+              flash.classList.add("flash-on");
+              setTimeout(() => flash.classList.remove("flash-on"), 150);
+            }
+          }, 520);
+
+          setTimeout(() => { if (curtain) curtain.classList.add("is-closed"); }, 600);
+
+          setTimeout(() => {
+            cover.style.display = "none";
+            openBtn.classList.remove("is-running");
+            if (runLabel) runLabel.textContent = "Ejecutar invitación";
+            main.style.display = "block";
+            document.body.style.overflow = "auto";
+            window.scrollTo(0, 0);
+          }, 860);
+
+          setTimeout(() => {
+            if (curtain) curtain.classList.remove("is-closed");
+            main.classList.add("is-visible", "hero-entered");
+            launchConfetti(48);
+            runCountUps();
+          }, 900);
+
+          setTimeout(() => { isTransitioning = false; }, 1350);
+        });
+
+        if (replayBtn) {
+          replayBtn.addEventListener("click", () => {
+            if (isTransitioning) return;
+            isTransitioning = true;
+            if (curtain) curtain.classList.add("is-closed");
+            setTimeout(() => {
+              main.classList.remove("is-visible", "hero-entered");
+              main.style.display = "none";
+              cover.style.display = "flex";
+              document.body.style.overflow = "hidden";
+              window.scrollTo(0, 0);
+            }, 420);
+            setTimeout(() => {
+              if (curtain) curtain.classList.remove("is-closed");
+              isTransitioning = false;
+            }, 560);
+          });
+        }
+      }
+
+      // 4. Contadores del hero
+      function runCountUps() {
+        document.querySelectorAll(".count-up").forEach((el) => {
+          const to = Number(el.dataset.to || 0);
+          const from = Number(el.dataset.from || 0);
+          if (REDUCED_MOTION) { el.textContent = String(to); return; }
+          const start = performance.now();
+          const dur = 900;
+          (function tick(now) {
+            const k = Math.min(1, (now - start) / dur);
+            const eased = 1 - Math.pow(1 - k, 3);
+            el.textContent = String(Math.round(from + (to - from) * eased));
+            if (k < 1) requestAnimationFrame(tick);
+          })(start);
+        });
+      }
+
+      // 5. Aparicion al hacer scroll
+      function initReveal() {
+        const items = document.querySelectorAll(".reveal");
+        if (!("IntersectionObserver" in window) || REDUCED_MOTION) {
+          items.forEach((el) => el.classList.add("is-in"));
+          return;
+        }
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-in");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        items.forEach((el) => io.observe(el));
+      }
+
+      // 6. Pipeline interactivo
+      // Los valores del grafico y de las tablas son ilustrativos (no oficiales).
+      const CHART_DATA = [
+        { p: "Ene", v: 42 }, { p: "Feb", v: 47 }, { p: "Mar", v: 45 },
+        { p: "Abr", v: 52 }, { p: "May", v: 56 }, { p: "Jun", v: 61 }
+      ];
+
+      const PIPE = [
+        {
+          short: "Recopilar",
+          sub: "Series de fuentes oficiales",
+          title: "Recopilar y actualizar series",
+          text: "Recopilarás y actualizarás series estadísticas de fuentes oficiales.",
+          visual: "collect"
+        },
+        {
+          short: "Limpiar",
+          sub: "Bases ordenadas y confiables",
+          title: "Limpiar, ordenar y procesar",
+          text: "Limpiarás, ordenarás y procesarás bases de datos para que estén listas para el análisis.",
+          visual: "clean"
+        },
+        {
+          short: "Visualizar",
+          sub: "Cuadros, gráficos y tableros",
+          title: "Cuadros, gráficos y tableros",
+          text: "Elaborarás cuadros, gráficos y tableros interactivos de indicadores económicos.",
+          visual: "chart"
+        },
+        {
+          short: "Difundir",
+          sub: "Boletín estadístico del Centro",
+          title: "Boletín estadístico",
+          text: "Apoyarás la elaboración del boletín estadístico del Centro.",
+          visual: "bulletin"
+        },
+        {
+          short: "Apoyar",
+          sub: "Bitácora Económica y más",
+          title: "Datos para la investigación",
+          text: "Brindarás apoyo de datos a la Bitácora Económica y a otros proyectos de investigación de la carrera.",
+          visual: "support"
+        }
+      ];
+
+      function visualHTML(kind) {
+        if (kind === "collect") {
+          const rows = [
+            ["Indicador A", "Fuente oficial", "Actualizado"],
+            ["Indicador B", "Fuente oficial", "Actualizado"],
+            ["Indicador C", "Fuente oficial", "Pendiente"]
+          ];
+          return `
+            <div class="rounded-2xl border border-slate-200 overflow-hidden">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-navy-800 text-white font-mono text-[11px]">
+                  <tr><th class="px-3 py-2">Serie</th><th class="px-3 py-2">Origen</th><th class="px-3 py-2">Estado</th></tr>
+                </thead>
+                <tbody class="text-navy-800">
+                  ${rows.map((r) => `
+                    <tr class="border-t border-slate-100">
+                      <td class="px-3 py-2 font-bold">${r[0]}</td>
+                      <td class="px-3 py-2 text-slate-600">${r[1]}</td>
+                      <td class="px-3 py-2"><span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${r[2] === "Actualizado" ? "bg-limeuagrm-100 text-[#3F5A0C]" : "bg-gold-200 text-[#5C3D0A]"}">${r[2]}</span></td>
+                    </tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-2">Ejemplo ilustrativo.</p>`;
+        }
+        if (kind === "clean") {
+          return `
+            <div class="flex items-center gap-2 mb-3" role="group" aria-label="Ver base antes o después de limpiar">
+              <button type="button" class="clean-toggle px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-extrabold text-navy-800 cursor-pointer" data-mode="raw" aria-pressed="true">Antes</button>
+              <button type="button" class="clean-toggle px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-extrabold text-navy-800 cursor-pointer" data-mode="clean" aria-pressed="false">Después</button>
+            </div>
+            <div class="rounded-2xl border border-slate-200 overflow-hidden">
+              <table class="w-full text-left text-xs sm:text-sm font-mono">
+                <thead class="bg-navy-800 text-white text-[11px]">
+                  <tr><th class="px-3 py-2">ciudad</th><th class="px-3 py-2">valor</th></tr>
+                </thead>
+                <tbody id="clean-body" class="text-navy-800"></tbody>
+              </table>
+            </div>
+            <p id="clean-note" class="text-[11px] text-slate-500 mt-2">Ejemplo ilustrativo.</p>`;
+        }
+        if (kind === "chart") {
+          return `
+            <div class="chart-wrap relative rounded-2xl border border-slate-200 p-4">
+              <div class="flex items-center justify-between mb-2">
+                <p class="text-xs font-bold text-navy-800">Indicador de ejemplo</p>
+                <p class="text-[11px] font-bold text-slate-500">Datos ilustrativos</p>
+              </div>
+              <svg id="mini-chart" class="w-full h-44" viewBox="0 0 320 170" role="img" aria-label="Gráfico de barras ilustrativo con seis meses"></svg>
+              <div id="chart-tip" class="absolute opacity-0 px-2.5 py-1.5 rounded-lg bg-navy-950 text-white text-[11px] font-bold shadow-lg"></div>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-2">Pasa el cursor o toca cada barra.</p>`;
+        }
+        if (kind === "bulletin") {
+          return `
+            <div class="rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+              <div class="bg-navy-800 px-4 py-3 flex items-center justify-between">
+                <span class="font-display text-sm font-extrabold text-white">Boletín estadístico</span>
+                <span class="font-mono text-[10px] font-bold text-limeuagrm-400">CEAN</span>
+              </div>
+              <div class="p-4 bg-white">
+                <div class="grid grid-cols-3 gap-2" aria-hidden="true">
+                  <div class="rounded-lg bg-navy-50 h-12"></div>
+                  <div class="rounded-lg bg-limeuagrm-100 h-12"></div>
+                  <div class="rounded-lg bg-gold-200/60 h-12"></div>
+                </div>
+                <div class="mt-3 space-y-1.5" aria-hidden="true">
+                  <div class="h-2 rounded-full bg-slate-200 w-full"></div>
+                  <div class="h-2 rounded-full bg-slate-200 w-5/6"></div>
+                  <div class="h-2 rounded-full bg-slate-100 w-2/3"></div>
+                </div>
+                <p class="text-xs text-slate-600 mt-3">Colaboración: <strong class="text-navy-800">${esc(guestName)}</strong></p>
+              </div>
+            </div>`;
+        }
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-3 items-center gap-3 text-center">
+            <div class="rounded-2xl bg-navy-800 text-white p-4">
+              <p class="font-mono text-[10px] font-bold tracking-[0.14em] text-limeuagrm-400">CEAN</p>
+              <p class="font-display text-sm font-extrabold mt-1">Datos procesados</p>
+            </div>
+            <svg class="flow-arrow w-10 h-4 mx-auto text-limeuagrm-600 rotate-90 sm:rotate-0" viewBox="0 0 40 16" aria-hidden="true"><line x1="2" y1="8" x2="32" y2="8" stroke="currentColor" stroke-width="2.5" /><path d="M30 3l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <div class="space-y-2">
+              <div class="rounded-2xl bg-limeuagrm-100 border border-limeuagrm-400/60 p-3">
+                <p class="font-display text-sm font-extrabold text-navy-800">Bitácora Económica</p>
+              </div>
+              <div class="rounded-2xl bg-navy-50 border border-slate-200 p-3">
+                <p class="font-display text-sm font-extrabold text-navy-800">Otros proyectos de investigación</p>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      function initCleanDemo(panel) {
+        const body = panel.querySelector("#clean-body");
+        const note = panel.querySelector("#clean-note");
+        const toggles = panel.querySelectorAll(".clean-toggle");
+        if (!body) return;
+        const raw = [
+          [" santa cruz", "1.250,5", "flag", "flag"],
+          ["SCZ", "1250.5", "flag", ""],
+          ["Santa Cruz", "", "", "flag"],
+          ["Sta. Cruz", "1250,50", "flag", "flag"]
+        ];
+        const clean = [
+          ["Santa Cruz", "1250.5"],
+          ["Santa Cruz", "1250.5"],
+          ["Santa Cruz", "s/d"],
+          ["Santa Cruz", "1250.5"]
+        ];
+        function render(mode) {
+          toggles.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.mode === mode)));
+          if (mode === "raw") {
+            body.innerHTML = raw.map((r) => `
+              <tr class="border-t border-slate-100">
+                <td class="px-3 py-2"><span class="px-1 rounded ${r[2] ? "cell-flag" : ""}">${esc(r[0]) || "&nbsp;"}</span></td>
+                <td class="px-3 py-2"><span class="px-1 rounded ${r[3] ? "cell-flag" : ""}">${r[1] ? esc(r[1]) : "(vacío)"}</span></td>
+              </tr>`).join("");
+            if (note) note.textContent = "Ejemplo ilustrativo: nombres distintos, formatos mezclados y un dato vacío.";
+          } else {
+            body.innerHTML = clean.map((r, i) => `
+              <tr class="border-t border-slate-100">
+                <td class="px-3 py-2"><span class="px-1 rounded ${raw[i][2] ? "cell-fixed" : ""}">${esc(r[0])}</span></td>
+                <td class="px-3 py-2"><span class="px-1 rounded ${raw[i][3] ? "cell-fixed" : ""}">${esc(r[1])}</span></td>
+              </tr>`).join("");
+            if (note) note.textContent = "Ejemplo ilustrativo: un solo nombre, un solo formato y el vacío marcado como sin dato (s/d).";
+          }
+        }
+        toggles.forEach((t) => t.addEventListener("click", () => render(t.dataset.mode)));
+        render("raw");
+      }
+
+      function initMiniChart(panel) {
+        const svg = panel.querySelector("#mini-chart");
+        const tip = panel.querySelector("#chart-tip");
+        const wrap = panel.querySelector(".chart-wrap");
+        if (!svg) return;
+        const W = 320, H = 170, padL = 28, padR = 6, padT = 8, padB = 24;
+        const max = 70;
+        const innerW = W - padL - padR;
+        const innerH = H - padT - padB;
+        const slot = innerW / CHART_DATA.length;
+        const barW = slot - 14;
+        const y = (v) => padT + innerH - (v / max) * innerH;
+        let out = "";
+        [0, 35, 70].forEach((g) => {
+          out += `<line x1="${padL}" x2="${W - padR}" y1="${y(g)}" y2="${y(g)}" stroke="#E2E8F0" stroke-width="1" />`;
+          out += `<text x="${padL - 6}" y="${y(g) + 3}" text-anchor="end" font-size="9" fill="#64748B" font-family="JetBrains Mono, monospace">${g}</text>`;
+        });
+        CHART_DATA.forEach((d, i) => {
+          const x = padL + i * slot + 7;
+          const top = y(d.v);
+          const h = padT + innerH - top;
+          const r = 4;
+          // Barra con extremo superior redondeado anclada a la base
+          out += `<path class="chart-bar" data-i="${i}" d="M${x},${padT + innerH} V${top + r} Q${x},${top} ${x + r},${top} H${x + barW - r} Q${x + barW},${top} ${x + barW},${top + r} V${padT + innerH} Z" fill="#98C72B" />`;
+          out += `<rect class="chart-hit" data-i="${i}" x="${padL + i * slot}" y="${padT}" width="${slot}" height="${innerH}" fill="transparent" style="cursor:pointer" />`;
+          out += `<text x="${x + barW / 2}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#475569" font-family="Plus Jakarta Sans, sans-serif">${d.p}</text>`;
+        });
+        out += `<line x1="${padL}" x2="${W - padR}" y1="${padT + innerH}" y2="${padT + innerH}" stroke="#94A3B8" stroke-width="1" />`;
+        svg.innerHTML = out;
+
+        const bars = svg.querySelectorAll(".chart-bar");
+        function show(i) {
+          bars.forEach((b) => b.classList.toggle("is-hover", Number(b.dataset.i) === i));
+          const d = CHART_DATA[i];
+          if (!tip || !wrap) return;
+          tip.textContent = `${d.p}: ${d.v}`;
+          const svgRect = svg.getBoundingClientRect();
+          const wrapRect = wrap.getBoundingClientRect();
+          const scale = svgRect.width / W;
+          const cx = (padL + i * slot + slot / 2) * scale + (svgRect.left - wrapRect.left);
+          const cy = y(d.v) * scale + (svgRect.top - wrapRect.top);
+          tip.style.left = Math.max(4, cx - 30) + "px";
+          tip.style.top = Math.max(4, cy - 36) + "px";
+          tip.style.opacity = "1";
+        }
+        function hide() {
+          bars.forEach((b) => b.classList.remove("is-hover"));
+          if (tip) tip.style.opacity = "0";
+        }
+        svg.querySelectorAll(".chart-hit").forEach((h) => {
+          const i = Number(h.dataset.i);
+          h.addEventListener("mouseenter", () => show(i));
+          h.addEventListener("click", () => show(i));
+        });
+        svg.addEventListener("mouseleave", hide);
+      }
+
+      function initPipeline() {
+        const stepsWrap = document.getElementById("pipe-steps");
+        const panel = document.getElementById("pipe-panel");
+        if (!stepsWrap || !panel) return;
+
+        stepsWrap.innerHTML = PIPE.map((p, i) => `
+          <button type="button" role="tab" class="pipe-step shrink-0 md:w-full flex items-center gap-3 text-left px-3.5 py-3 rounded-2xl border border-slate-200 bg-white text-navy-800 cursor-pointer" data-i="${i}" aria-selected="false">
+            <span class="pipe-num w-8 h-8 rounded-xl bg-navy-50 text-navy-800 font-mono text-xs font-bold flex items-center justify-center shrink-0">0${i + 1}</span>
+            <span class="min-w-0">
+              <span class="block font-display text-sm font-extrabold">${esc(p.short)}</span>
+              <span class="pipe-sub block text-[11px] text-slate-500 font-semibold whitespace-nowrap">${esc(p.sub)}</span>
+            </span>
+          </button>
+        `).join("");
+
+        const steps = stepsWrap.querySelectorAll(".pipe-step");
+
+        function select(i, animate) {
+          steps.forEach((s) => s.setAttribute("aria-selected", String(Number(s.dataset.i) === i)));
+          const p = PIPE[i];
+          const html = `
+            <p class="font-mono text-xs font-bold tracking-[0.14em] uppercase text-slate-500">Paso 0${i + 1} de 0${PIPE.length}</p>
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-800 mt-2">${esc(p.title)}</h3>
+            <p class="text-slate-600 text-sm sm:text-base mt-2.5 leading-relaxed">${esc(p.text)}</p>
+            <div class="mt-5">${visualHTML(p.visual)}</div>
+          `;
+          const apply = () => {
+            panel.innerHTML = html;
+            if (p.visual === "clean") initCleanDemo(panel);
+            if (p.visual === "chart") initMiniChart(panel);
+          };
+          if (animate && !REDUCED_MOTION) {
+            panel.classList.add("is-swapping");
+            setTimeout(() => { apply(); panel.classList.remove("is-swapping"); }, 170);
+          } else {
+            apply();
+          }
+        }
+
+        steps.forEach((s) => s.addEventListener("click", () => {
+          select(Number(s.dataset.i), true);
+          // En movil, centrar el paso elegido dentro de la fila deslizable
+          if (stepsWrap.scrollWidth > stepsWrap.clientWidth) {
+            stepsWrap.scrollTo({ left: s.offsetLeft - (stepsWrap.clientWidth - s.offsetWidth) / 2, behavior: "smooth" });
+          }
+        }));
+        select(0, false);
+      }
+
+      // 7. Tarjetas expandibles de capacitacion
+      function initCertCards() {
+        document.querySelectorAll(".cert-card").forEach((card) => {
+          const toggle = () => {
+            const detail = card.querySelector(".cert-detail");
+            const chevron = card.querySelector(".cert-chevron");
+            const label = card.querySelector(".cert-toggle-text");
+            if (!detail) return;
+            const isOpen = !detail.classList.contains("hidden");
+            detail.classList.toggle("hidden", isOpen);
+            if (chevron) chevron.style.transform = isOpen ? "rotate(0deg)" : "rotate(180deg)";
+            if (label) label.textContent = isOpen ? "Ver qué aprenderás" : "Ocultar detalle";
+            card.setAttribute("aria-expanded", String(!isOpen));
+            card.classList.toggle("border-navy-800", !isOpen);
+            card.classList.toggle("bg-white", !isOpen);
+            card.classList.toggle("shadow-md", !isOpen);
+            card.classList.toggle("border-slate-200", isOpen);
+            card.classList.toggle("bg-navy-50/60", isOpen);
+          };
+          card.addEventListener("click", toggle);
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+          });
+        });
+      }
+
+      // 8. Codigo de barras decorativo generado del nombre
+      function initBarcode() {
+        const svg = document.getElementById("pass-barcode");
+        if (!svg) return;
+        const seed = (guestName + "CEAN2027").split("").map((c) => c.charCodeAt(0));
+        let x = 0;
+        let out = "";
+        let k = 0;
+        while (x < 192) {
+          const v = seed[k % seed.length] + k * 7;
+          const w = 1 + (v % 3);
+          if (k % 2 === 0) out += `<rect x="${x}" y="0" width="${w}" height="40" fill="#1E1403" />`;
+          x += w + (v % 2) + 1;
+          k++;
+        }
+        svg.innerHTML = out;
+      }
+
+      // 9. Efecto 3D del pase
+      function initVipCardTilt() {
+        const card = document.getElementById("vip-card");
+        if (!card || REDUCED_MOTION) return;
+        const applyTilt = (x, y) => {
+          const r = card.getBoundingClientRect();
+          const ry = (((x - r.left) / r.width) - 0.5) * 11;
+          const rx = (((y - r.top) / r.height) - 0.5) * -11;
+          card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+        };
+        const resetTilt = () => { card.style.transform = "rotateX(0deg) rotateY(0deg)"; };
+        card.addEventListener("mousemove", (e) => applyTilt(e.clientX, e.clientY));
+        card.addEventListener("mouseleave", resetTilt);
+        card.addEventListener("touchmove", (e) => { if (e.touches[0]) applyTilt(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+        card.addEventListener("touchend", resetTilt);
+      }
+
+      // 10. Aceptar invitacion por WhatsApp
+      function initAcceptButton() {
+        const btn = document.getElementById("btn-aceptar-invitacion");
+        const btnText = document.getElementById("accept-btn-text");
+        if (!btn) return;
+        btn.addEventListener("click", () => {
+          launchConfetti(95);
+          const original = btnText ? btnText.textContent : "Aceptar invitación";
+          if (btnText) btnText.textContent = "Confirmando por WhatsApp...";
+          const message = `Hola, soy ${guestName}. Acepto con mucho gusto la invitación para formar parte del ${AREA_NAME} en la Dirección de Carrera de Economía - UAGRM (Semestre 1/2027).`;
+          const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+          setTimeout(() => { window.open(waUrl, "_blank", "noopener,noreferrer"); }, 420);
+          setTimeout(() => { if (btnText) btnText.textContent = original; }, 2600);
+        });
+      }
+
+      // 11. Confeti
+      function launchConfetti(count) {
+        if (REDUCED_MOTION) return;
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas && canvas.getContext("2d");
+        if (!ctx) return;
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ["#D4AF37", "#F6E27A", "#FFF3B8", "#A1C945", "#193251"];
+        const particles = Array.from({ length: count || 80 }, () => ({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 180,
+          y: canvas.height * 0.6,
+          vx: (Math.random() - 0.5) * 14,
+          vy: Math.random() * -13 - 4,
+          size: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          opacity: 1
+        }));
+        let frame = 0;
+        (function animate() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let active = false;
+          particles.forEach((p) => {
+            p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.rotation += p.vRot;
+            if (frame > 42) p.opacity -= 0.025;
+            if (p.opacity > 0 && p.y < canvas.height + 20) {
+              active = true;
+              ctx.save();
+              ctx.globalAlpha = Math.max(0, p.opacity);
+              ctx.translate(p.x, p.y);
+              ctx.rotate((p.rotation * Math.PI) / 180);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+              ctx.restore();
+            }
+          });
+          frame++;
+          if (active && frame < 130) requestAnimationFrame(animate);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        })();
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        initGuestName();
+        initTerminal();
+        initCoverTransition();
+        initReveal();
+        initPipeline();
+        initCertCards();
+        initBarcode();
+        initVipCardTilt();
+        initAcceptButton();
+      });
+    })();
+  </script>
+</body>
+</html>
