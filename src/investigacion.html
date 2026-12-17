@@ -142,20 +142,12 @@
        ================================================================= */
     .hola { font-size: clamp(2.7rem, 12vw, 4.75rem); }
 
-    /* Ecuacion del perfil */
-    .eq > * { opacity: 0; transform: translateY(10px) scale(0.96); transition: opacity 500ms var(--ease-out), transform 650ms var(--ease-spring); }
-    .eq.is-in > * { opacity: 1; transform: none; }
-    .eq.is-in > *:nth-child(2) { transition-delay: 180ms; }
-    .eq.is-in > *:nth-child(3) { transition-delay: 320ms; }
-    .eq.is-in > *:nth-child(4) { transition-delay: 500ms; }
-    .eq.is-in > *:nth-child(5) { transition-delay: 680ms; }
-    .eq-result { position: relative; overflow: hidden; }
-    .eq-result::after {
-      content: ""; position: absolute; inset: 0; width: 45%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-      transform: translateX(-140%) skewX(-22deg);
-    }
-    .eq.is-in .eq-result::after { animation: sheenSweep 1.6s var(--ease-in-out) 1s 1 forwards; }
+    /* Temas posibles que se alternan */
+    .topic-word { display: inline-block; transition: opacity 260ms ease, filter 260ms ease, transform 360ms var(--ease-out); }
+    .topic-word.is-out { opacity: 0; filter: blur(4px); transform: translateY(10px); }
+    .logo-tile { background: #F3F6FA; border: 1px solid #E5ECF4; }
+    .typing-caret::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px; background: #A1C945; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
 
     /* Ruta: linea de tiempo vertical */
     .route-item { position: relative; padding-left: 64px; padding-bottom: 26px; }
@@ -184,23 +176,10 @@
     .published-stamp { opacity: 0; transform: scale(1.6) rotate(-18deg); transition: opacity 300ms ease 700ms, transform 520ms var(--ease-out) 700ms; }
     .published.is-in .published-stamp { opacity: 1; transform: rotate(-12deg); }
 
-    /* Seguimiento: flujo de una entrega */
-    .flow-track { position: relative; height: 2px; background: #E5ECF4; border-radius: 2px; }
-    .flow-fill { position: absolute; inset: 0; background: linear-gradient(90deg, #A1C945, #D4AF37); border-radius: 2px; transform: scaleX(0); transform-origin: left; transition: transform 900ms var(--ease-in-out); }
-    .flow-runner { position: absolute; inset: 0; transition: transform 900ms var(--ease-in-out); }
-    .flow-dot { position: absolute; left: -7px; top: -6px; width: 14px; height: 14px; border-radius: 50%; background: #D4AF37; box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.22); }
-    .flow-node { transition: background-color 350ms ease, color 350ms ease, transform 500ms var(--ease-spring), box-shadow 350ms ease; }
-    .flow-node.is-on { background: #193251; color: #A1C945; transform: scale(1.06); box-shadow: 0 10px 20px -10px rgba(25, 50, 81, 0.7); }
-    .flow-check { opacity: 0; transform: scale(0.5); transition: opacity 250ms ease, transform 400ms var(--ease-spring); }
-    .flow-node.is-on + .flow-check, .flow-step.is-done .flow-check { opacity: 1; transform: none; }
-
-    .panel { display: none; }
-    .panel.is-active { display: block; }
-
     /* Mazo de certificados */
-    .deck { position: relative; height: 372px; touch-action: pan-y; }
+    .deck { position: relative; height: 344px; touch-action: pan-y; }
     .deck-card {
-      position: absolute; left: 0; right: 0; top: 0; height: 330px;
+      position: absolute; left: 0; right: 0; top: 0; height: 302px;
       border-radius: 24px; user-select: none; -webkit-user-select: none;
       transition: transform 520ms var(--ease-out), opacity 360ms ease;
       will-change: transform;
@@ -212,7 +191,6 @@
     .deck-dot { width: 8px; height: 8px; border-radius: 999px; background: #C9D5E3; transition: width 350ms var(--ease-out), background-color 300ms ease; }
     .deck-dot.is-on { width: 24px; background: #193251; }
 
-    .pillar-dark { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); }
   </style>
 </head>
 <body class="is-locked">
@@ -383,47 +361,39 @@
 
         <!-- Tarjeta del area -->
         <div class="hero-in glass relative rounded-3xl p-6 sm:p-7 text-left mt-9 border-l-4 !border-l-lime-400" style="--d: 900">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="inline-flex items-center gap-2 text-lime-400 text-[13px] font-extrabold">
-              {{i:books class="w-5 h-5"}}
-              Área de Investigación y Administración
-            </span>
-          </div>
-          <p class="text-[15px] sm:text-base text-navy-100/90 leading-relaxed">
-            Forma pasantes en <strong class="text-white">investigación económica formativa</strong> y en <strong class="text-white">gestión académica de oficina</strong>. Su eje es la <strong class="text-lime-400">Bitácora Económica</strong>, el espacio de investigación estudiantil de la Carrera.
+          <span class="inline-flex items-center gap-2 text-lime-400 text-[13px] font-extrabold">
+            {{i:books class="w-5 h-5"}}
+            Área de Investigación y Administración
+          </span>
+          <p class="text-[15px] sm:text-base text-navy-100/90 leading-relaxed mt-3">
+            La <strong class="text-lime-400">Bitácora Económica</strong> es el eje del área: desarrollarás <strong class="text-white">tu propia línea de investigación formativa</strong> sobre los temas económicos que más te interesen.
           </p>
         </div>
 
-        <!-- Ecuacion del perfil -->
-        <div class="eq mt-6 grid grid-cols-[1fr_auto_1fr] sm:grid-cols-[1fr_auto_1fr_auto_1.2fr] items-center gap-2.5 sm:gap-3" data-io>
-          <div class="pillar-dark rounded-2xl px-3 py-4 flex flex-col items-center gap-2">
-            <span class="w-10 h-10 rounded-xl bg-lime-400/15 border border-lime-400/35 text-lime-400 grid place-items-center">{{i:magnifying-glass class="w-5 h-5"}}</span>
-            <span class="font-display text-sm font-bold leading-tight">Investigación formativa</span>
-          </div>
-          <span class="w-8 h-8 rounded-full bg-white/10 grid place-items-center text-gold-400">{{i:plus:bold class="w-4 h-4"}}</span>
-          <div class="pillar-dark rounded-2xl px-3 py-4 flex flex-col items-center gap-2">
-            <span class="w-10 h-10 rounded-xl bg-gold-400/15 border border-gold-400/35 text-gold-400 grid place-items-center">{{i:clipboard-text class="w-5 h-5"}}</span>
-            <span class="font-display text-sm font-bold leading-tight">Gestión académica</span>
-          </div>
-          <span class="col-span-3 sm:col-span-1 justify-self-center w-8 h-8 rounded-full bg-white/10 grid place-items-center text-gold-400 rotate-90 sm:rotate-0">{{i:equals:bold class="w-4 h-4"}}</span>
-          <div class="eq-result col-span-3 sm:col-span-1 rounded-2xl px-4 py-4 bg-lime-400 text-navy-950 flex items-center justify-center gap-2.5 shadow-lg shadow-lime-400/20">
-            {{i:graduation-cap:fill class="w-6 h-6"}}
-            <span class="font-display text-base font-bold leading-tight">Tu perfil profesional</span>
-          </div>
-        </div>
-
-        <div class="hero-in mt-8" style="--d: 1150">
+        <div class="hero-in mt-8" style="--d: 1050">
           <div class="banner-2027 inline-flex items-center gap-2.5 px-5 py-2.5 rounded-2xl">
             {{i:calendar-star class="w-5 h-5 text-gold-400"}}
             <span class="font-display text-base sm:text-lg font-bold gold-text">¡Empecemos este 2027 en equipo!</span>
           </div>
         </div>
 
-        <div class="hero-in mt-8" style="--d: 1300">
-          <a href="#ruta" class="press inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-lime-400 text-navy-950 text-sm font-extrabold shadow-lg shadow-lime-400/20">
-            <span>Conoce tu ruta</span>
-            <span class="nudge inline-block">{{i:arrow-down:bold class="w-4 h-4"}}</span>
-          </a>
+        <!-- Indice de la invitacion -->
+        <div class="hero-in mt-8 text-left" style="--d: 1200">
+          <p class="text-center text-sm font-semibold text-navy-100/75">Tu invitación incluye</p>
+          <div class="grid grid-cols-3 gap-2 sm:gap-3 mt-3">
+            <a href="#haras" class="idx press lift-hover rounded-2xl min-h-[118px] bg-white/[0.07] border border-white/15 p-3 sm:p-4 flex flex-col gap-2.5">
+              <span class="flex items-center justify-between gap-2"><span class="w-9 h-9 rounded-xl bg-lime-400 text-navy-950 grid place-items-center">{{i:briefcase:fill class="w-5 h-5"}}</span><span class="font-display text-[1.9rem] font-bold leading-none text-white/90 tabular-nums">3</span></span>
+              <span class="mt-auto font-display text-[14px] sm:text-base font-bold leading-tight">Lo que harás</span>
+            </a>
+            <a href="#aprenderas" class="idx press lift-hover rounded-2xl min-h-[118px] bg-white/[0.07] border border-white/15 p-3 sm:p-4 flex flex-col gap-2.5">
+              <span class="flex items-center justify-between gap-2"><span class="w-9 h-9 rounded-xl bg-white text-navy-900 grid place-items-center">{{i:graduation-cap:fill class="w-5 h-5"}}</span><span class="font-display text-[1.9rem] font-bold leading-none text-white/90 tabular-nums">4</span></span>
+              <span class="mt-auto font-display text-[14px] sm:text-base font-bold leading-tight">Lo que aprenderás</span>
+            </a>
+            <a href="#recibiras" class="idx press lift-hover rounded-2xl min-h-[118px] bg-white/[0.07] border border-gold-400/40 p-3 sm:p-4 flex flex-col gap-2.5">
+              <span class="flex items-center justify-between gap-2"><span class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-700 text-gold-900 grid place-items-center">{{i:certificate:fill class="w-5 h-5"}}</span><span class="font-display text-[1.9rem] font-bold leading-none text-white/90 tabular-nums">2</span></span>
+              <span class="mt-auto font-display text-[14px] sm:text-base font-bold leading-tight">Lo que recibirás</span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -435,70 +405,106 @@
       </div>
     </section>
 
-    <!-- RUTA DE INVESTIGACION -->
-    <section id="ruta" class="bg-navy-50 px-5 pt-12 pb-16 sm:pt-16 sm:pb-20 scroll-mt-14">
+    <!-- LO QUE HARAS -->
+    <section id="haras" class="bg-navy-50 px-5 pt-12 pb-14 sm:pt-16 sm:pb-20 scroll-mt-14">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center" data-io>
+          <h2 class="font-display text-[2rem] sm:text-[2.6rem] font-bold text-navy-800 tracking-tight leading-[1.08]">
+            <span class="mask-up"><span>Lo que harás</span></span>
+          </h2>
+          <p class="text-[15px] text-navy-700/80 leading-relaxed mt-4 max-w-[46ch] mx-auto">Tres funciones que combinan la investigación con la vida de la Carrera.</p>
+        </div>
+
+        <div class="grid md:grid-cols-5 gap-3 mt-8" data-stagger>
+          <!-- Investiga -->
+          <article class="md:col-span-3 md:row-span-2 md:col-start-3 md:row-start-1 rounded-3xl navy-stage text-white p-6 sm:p-8 relative overflow-hidden flex flex-col">
+            <span class="w-12 h-12 rounded-2xl bg-lime-400 text-navy-950 grid place-items-center shadow-lg shadow-lime-400/20">{{i:book-open-text:fill class="w-6 h-6"}}</span>
+            <h3 class="font-display text-2xl sm:text-[1.75rem] font-bold leading-snug mt-5">Investiga en la Bitácora</h3>
+            <p class="text-[15px] text-navy-100/85 leading-relaxed mt-2 max-w-[42ch]">Produce trabajos de investigación formativa sobre los temas que te apasionen.</p>
+            <div class="mt-auto pt-7">
+              <p class="text-[13px] font-semibold text-navy-100/70">Por ejemplo, podrías investigar sobre</p>
+              <div class="topic mt-2 h-[52px] rounded-2xl bg-white/[0.07] border border-white/15 px-4 flex items-center overflow-hidden" aria-live="polite">
+                <span id="topic" class="topic-word font-display text-lg sm:text-xl font-bold text-lime-400 whitespace-nowrap">el empleo juvenil</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- IA -->
+          <article class="md:col-span-2 md:col-start-1 md:row-start-1 rounded-3xl bg-white border border-navy-100 card-shadow p-6">
+            <div class="flex items-center gap-1.5">
+              <span class="logo-tile w-11 h-11 rounded-xl grid place-items-center">{{logo:claude class="w-6 h-6"}}</span>
+              <span class="logo-tile w-11 h-11 rounded-xl grid place-items-center text-[#0F0F0F]">{{logo:chatgpt class="w-6 h-6"}}</span>
+              <span class="logo-tile w-11 h-11 rounded-xl grid place-items-center">{{logo:antigravity class="w-6 h-6"}}</span>
+              <span class="logo-tile w-11 h-11 rounded-xl grid place-items-center">{{logo:perplexity class="w-6 h-6"}}</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-navy-800 leading-snug mt-4">Usa la IA para investigar</h3>
+            <p class="text-sm text-navy-700/80 leading-relaxed mt-1.5">Aprende las bases de la inteligencia artificial aplicada a la investigación formativa.</p>
+          </article>
+
+          <!-- Direccion de Carrera -->
+          <article class="md:col-span-2 md:col-start-1 md:row-start-2 rounded-3xl bg-lime-100 border border-lime-400/50 p-6">
+            <span class="w-11 h-11 rounded-xl bg-navy-800 text-lime-400 grid place-items-center">{{i:buildings class="w-6 h-6"}}</span>
+            <h3 class="font-display text-xl font-bold text-navy-800 leading-snug mt-4">Apoya a Dirección de Carrera</h3>
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white text-[12.5px] font-bold text-navy-800">{{i:chalkboard-teacher class="w-4 h-4 text-lime-700"}} Atención al docente</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white text-[12.5px] font-bold text-navy-800">{{i:envelope-simple class="w-4 h-4 text-lime-700"}} Mensajería</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white text-[12.5px] font-bold text-navy-800">{{i:calendar-star class="w-4 h-4 text-lime-700"}} Actividades de la Carrera</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LO QUE PRODUCIRAS -->
+    <section id="ruta" class="bg-white px-5 pt-12 pb-16 sm:pt-16 sm:pb-20 border-t border-navy-100">
       <div class="max-w-5xl mx-auto grid md:grid-cols-[0.9fr_1.1fr] gap-10 md:gap-14 items-start">
         <div class="md:sticky md:top-24" data-io>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy-800 text-lime-400 text-[11px] font-extrabold tracking-[0.14em] uppercase">
-            {{i:users-three class="w-3.5 h-3.5"}} En equipo
+            {{i:trophy class="w-3.5 h-3.5"}} Lo que producirás
           </span>
           <h2 class="font-display text-[2rem] sm:text-[2.6rem] font-bold text-navy-800 tracking-tight leading-[1.08] mt-4">
-            <span class="mask-up"><span>Así nace tu</span></span>
-            <span class="mask-up l2"><span>primera investigación</span></span>
+            <span class="mask-up"><span>Tu investigación,</span></span>
+            <span class="mask-up l2"><span>publicada</span></span>
           </h2>
           <p class="text-[15px] text-navy-700/80 leading-relaxed mt-4 max-w-[46ch]">
-            Con tu equipo trabajarás una línea de investigación sobre un tema económico de interés o de coyuntura, paso a paso y con guía en cada etapa.
+            Producirás documentos de investigación formativa que se publican en el sitio web de la Carrera. Así nace el tuyo, paso a paso y con retroalimentación en cada entrega.
           </p>
         </div>
 
-        <ol class="relative" aria-label="Etapas de la investigación">
+        <ol class="relative" aria-label="Etapas de tu investigación">
           <li class="route-item" data-route>
             <span class="route-rail"></span><span class="route-node">{{i:target class="w-6 h-6"}}</span>
             <div class="route-body pt-1">
-              <h3 class="font-display text-lg font-bold text-navy-800">Línea de investigación</h3>
-              <p class="text-sm text-navy-700/75 leading-relaxed mt-1">Un tema económico de interés o de coyuntura para tu equipo.</p>
+              <h3 class="font-display text-lg font-bold text-navy-800">Eliges tu tema</h3>
+              <p class="text-sm text-navy-700/75 leading-relaxed mt-1">Una línea de investigación sobre lo que más te interesa de la economía.</p>
             </div>
           </li>
           <li class="route-item" data-route>
             <span class="route-rail"></span><span class="route-node">{{i:clipboard-text class="w-6 h-6"}}</span>
             <div class="route-body pt-1">
               <h3 class="font-display text-lg font-bold text-navy-800">Perfil de investigación</h3>
-              <p class="text-sm text-navy-700/75 leading-relaxed mt-1">El punto de partida: qué se va a estudiar y por qué.</p>
+              <p class="text-sm text-navy-700/75 leading-relaxed mt-1">El punto de partida: qué vas a estudiar y por qué.</p>
             </div>
           </li>
           <li class="route-item" data-route>
             <span class="route-rail"></span><span class="route-node">{{i:magnifying-glass class="w-6 h-6"}}</span>
             <div class="route-body pt-1">
-              <h3 class="font-display text-lg font-bold text-navy-800">Planteamiento del problema</h3>
-              <p class="text-sm text-navy-700/75 leading-relaxed mt-1">La pregunta que va a guiar todo el trabajo.</p>
-            </div>
-          </li>
-          <li class="route-item" data-route>
-            <span class="route-rail"></span><span class="route-node">{{i:flag-banner class="w-6 h-6"}}</span>
-            <div class="route-body pt-1">
-              <h3 class="font-display text-lg font-bold text-navy-800">Objetivos</h3>
-              <p class="text-sm text-navy-700/75 leading-relaxed mt-1">Lo que la investigación busca lograr, en concreto.</p>
+              <h3 class="font-display text-lg font-bold text-navy-800">Problema y objetivos</h3>
+              <p class="text-sm text-navy-700/75 leading-relaxed mt-1">La pregunta que guía tu trabajo y lo que quieres lograr.</p>
             </div>
           </li>
           <li class="route-item" data-route>
             <span class="route-rail"></span><span class="route-node">{{i:books class="w-6 h-6"}}</span>
             <div class="route-body pt-1">
-              <h3 class="font-display text-lg font-bold text-navy-800">Marco teórico</h3>
-              <p class="text-sm text-navy-700/75 leading-relaxed mt-1">Las teorías y estudios que sostienen tu tema.</p>
-            </div>
-          </li>
-          <li class="route-item" data-route>
-            <span class="route-rail"></span><span class="route-node">{{i:database class="w-6 h-6"}}</span>
-            <div class="route-body pt-1">
-              <h3 class="font-display text-lg font-bold text-navy-800">Búsqueda de fuentes y datos</h3>
-              <p class="text-sm text-navy-700/75 leading-relaxed mt-1">Encontrar la evidencia que respalda cada idea.</p>
+              <h3 class="font-display text-lg font-bold text-navy-800">Fuentes y datos</h3>
+              <p class="text-sm text-navy-700/75 leading-relaxed mt-1">La evidencia que respalda cada idea, buscada también con IA.</p>
             </div>
           </li>
           <li class="route-item" data-route>
             <span class="route-node">{{i:pen-nib class="w-6 h-6"}}</span>
             <div class="route-body pt-1">
-              <h3 class="font-display text-lg font-bold text-navy-800">Redacción de bitácoras breves</h3>
-              <p class="text-sm text-navy-700/75 leading-relaxed mt-1">Textos cortos que se publican en el sitio web de la Carrera.</p>
+              <h3 class="font-display text-lg font-bold text-navy-800">Redacción</h3>
+              <p class="text-sm text-navy-700/75 leading-relaxed mt-1">Escribes tu documento de investigación formativa.</p>
             </div>
           </li>
 
@@ -508,12 +514,12 @@
               <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-navy-800 via-lime-400 to-gold-500"></div>
               <div class="flex items-center justify-between gap-2">
                 <span class="inline-flex items-center gap-1.5 text-lime-700 text-xs font-extrabold">{{i:book-open-text:fill class="w-4 h-4"}} Bitácora Económica</span>
-                <span class="text-[11px] font-semibold text-navy-700/60">Sitio web de la Carrera</span>
+                <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-navy-700/60">{{i:globe-simple class="w-3.5 h-3.5"}} Sitio web de la Carrera</span>
               </div>
-              <p class="font-display text-xl font-bold text-navy-800 leading-snug mt-3">Tu bitácora, publicada</p>
+              <p class="font-display text-xl font-bold text-navy-800 leading-snug mt-3">Documento de investigación formativa</p>
               <div class="flex items-center gap-2.5 mt-3 pt-3 border-t border-navy-100">
                 <span class="w-8 h-8 rounded-full bg-navy-800 text-lime-400 grid place-items-center font-display text-sm font-bold" id="initial">N</span>
-                <span class="text-sm text-navy-700/80">Por <strong class="guest-name text-navy-800">Nicol</strong> y su equipo</span>
+                <span class="text-sm text-navy-700/80">Por <strong class="guest-name text-navy-800">Nicol</strong></span>
               </div>
             </div>
             <span class="published-stamp absolute -top-4 -right-1 sm:-right-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-lime-400 text-navy-950 text-xs font-extrabold shadow-lg shadow-lime-600/30 border-2 border-white">
@@ -524,143 +530,59 @@
       </div>
     </section>
 
-    <!-- ACOMPANAMIENTO Y GESTION -->
-    <section class="bg-white px-5 py-14 sm:py-20 border-t border-navy-100">
-      <div class="max-w-3xl mx-auto">
-        <h2 class="font-display text-[1.9rem] sm:text-[2.4rem] font-bold text-navy-800 tracking-tight leading-[1.1] text-center" data-io>
-          <span class="mask-up"><span>Nunca vas a</span></span>
-          <span class="mask-up l2"><span>avanzar sin guía</span></span>
-        </h2>
-        <p class="text-[15px] text-navy-700/80 leading-relaxed mt-3 text-center max-w-[48ch] mx-auto" data-reveal="fade">Tu semestre combina el acompañamiento de la investigación con labores de gestión académica.</p>
-
-        <div class="flex justify-center mt-8" data-reveal="fade" style="--d: 120">
-          <div id="seg" class="seg inline-flex p-1 rounded-2xl bg-navy-50 border border-navy-100" role="tablist" aria-label="Elige qué ver">
-            <span class="seg-indicator" aria-hidden="true"></span>
-            <button class="seg-btn press px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold text-navy-800" role="tab" aria-selected="true" aria-controls="p-seg">Seguimiento</button>
-            <button class="seg-btn press px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold text-navy-800" role="tab" aria-selected="false" aria-controls="p-adm">Labores administrativas</button>
-          </div>
-        </div>
-
-        <div id="panels" class="swap mt-8">
-          <!-- Seguimiento -->
-          <div id="p-seg" class="panel is-active" role="tabpanel">
-            <div class="rounded-3xl bg-navy-50 border border-navy-100 p-5 sm:p-8">
-              <p class="text-[15px] text-navy-700/85 leading-relaxed">
-                Recibes <strong class="text-navy-800">tareas cortas</strong> en la plataforma propia del programa. Cada entrega se revisa y vuelve con <strong class="text-navy-800">retroalimentación escrita</strong>.
-              </p>
-              <div id="flow" class="mt-7">
-                <div class="relative px-[16.66%]">
-                  <div class="flow-track"><span class="flow-fill block"></span><span class="flow-runner block"><span class="flow-dot"></span></span></div>
-                </div>
-                <div class="grid grid-cols-3 -mt-[25px]">
-                  <div class="flow-step flex flex-col items-center text-center gap-2">
-                    <span class="flow-node w-12 h-12 rounded-2xl bg-white border border-navy-100 text-navy-700 grid place-items-center">{{i:list-checks class="w-6 h-6"}}</span>
-                    <span class="text-[13px] font-bold text-navy-800 leading-tight">Tarea corta</span>
-                  </div>
-                  <div class="flow-step flex flex-col items-center text-center gap-2">
-                    <span class="flow-node w-12 h-12 rounded-2xl bg-white border border-navy-100 text-navy-700 grid place-items-center">{{i:paper-plane-tilt class="w-6 h-6"}}</span>
-                    <span class="text-[13px] font-bold text-navy-800 leading-tight">Entrega</span>
-                  </div>
-                  <div class="flow-step flex flex-col items-center text-center gap-2">
-                    <span class="flow-node w-12 h-12 rounded-2xl bg-white border border-navy-100 text-navy-700 grid place-items-center">{{i:chat-circle-text class="w-6 h-6"}}</span>
-                    <span class="text-[13px] font-bold text-navy-800 leading-tight">Retroalimentación escrita</span>
-                  </div>
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-3 mt-7">
-                <div class="rounded-2xl bg-white border border-navy-100 p-4 flex items-center gap-3">
-                  <span class="w-10 h-10 rounded-xl bg-lime-100 text-lime-700 grid place-items-center shrink-0">{{i:map-trifold class="w-5 h-5"}}</span>
-                  <span class="text-sm font-bold text-navy-800 leading-tight">Guía interactiva</span>
-                </div>
-                <div class="rounded-2xl bg-white border border-navy-100 p-4 flex items-center gap-3">
-                  <span class="w-10 h-10 rounded-xl bg-gold-200/70 text-gold-800 grid place-items-center shrink-0">{{i:book-open-text class="w-5 h-5"}}</span>
-                  <span class="text-sm font-bold text-navy-800 leading-tight">Manual</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Labores administrativas -->
-          <div id="p-adm" class="panel" role="tabpanel">
-            <div class="grid grid-cols-2 gap-3" id="adm-grid">
-              <div class="adm-tile rounded-2xl bg-navy-800 text-white p-4 sm:p-5">
-                <span class="w-10 h-10 rounded-xl bg-lime-400 text-navy-950 grid place-items-center">{{i:chalkboard-teacher class="w-5 h-5"}}</span>
-                <p class="font-display text-[15px] font-bold leading-snug mt-3">Atención al docente</p>
-              </div>
-              <div class="adm-tile rounded-2xl bg-navy-50 border border-navy-100 p-4 sm:p-5">
-                <span class="w-10 h-10 rounded-xl bg-navy-800 text-lime-400 grid place-items-center">{{i:door-open class="w-5 h-5"}}</span>
-                <p class="font-display text-[15px] font-bold text-navy-800 leading-snug mt-3">Registro de préstamo de aulas</p>
-              </div>
-              <div class="adm-tile rounded-2xl bg-navy-50 border border-navy-100 p-4 sm:p-5">
-                <span class="w-10 h-10 rounded-xl bg-navy-800 text-lime-400 grid place-items-center">{{i:buildings class="w-5 h-5"}}</span>
-                <p class="font-display text-[15px] font-bold text-navy-800 leading-snug mt-3">Apoyo en el cuidado del módulo</p>
-              </div>
-              <div class="adm-tile rounded-2xl bg-navy-50 border border-navy-100 p-4 sm:p-5">
-                <span class="w-10 h-10 rounded-xl bg-navy-800 text-lime-400 grid place-items-center">{{i:envelope-simple class="w-5 h-5"}}</span>
-                <p class="font-display text-[15px] font-bold text-navy-800 leading-snug mt-3">Mensajería</p>
-              </div>
-              <div class="adm-tile col-span-2 rounded-2xl p-4 sm:p-5 flex items-center gap-4 bg-gradient-to-r from-lime-100 to-gold-200/60 border border-lime-400/50">
-                <span class="w-12 h-12 rounded-xl bg-white text-lime-700 grid place-items-center shrink-0 shadow-sm">{{i:calendar-star class="w-6 h-6"}}</span>
-                <p class="font-display text-[15px] font-bold text-navy-800 leading-snug">Apoyo logístico en actividades y eventos de la Carrera</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CAPACITACION -->
-    <section class="navy-deep relative text-white overflow-hidden">
+    <!-- LO QUE APRENDERAS -->
+    <section id="aprenderas" class="navy-deep relative text-white overflow-hidden scroll-mt-14">
       <div class="relative w-full leading-none -mt-px pointer-events-none">
         <svg class="wave h-12 sm:h-16" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
           <path fill="#FFFFFF" d="M0,0 L1440,0 L1440,38 C1180,88 900,10 620,52 C380,88 160,40 0,64 Z"></path>
           <path fill="rgba(161, 201, 69, 0.8)" d="M0,64 C160,40 380,88 620,52 C900,10 1180,88 1440,38 L1440,52 C1180,100 900,24 620,66 C380,100 160,54 0,78 Z"></path>
         </svg>
       </div>
-      <div class="max-w-3xl mx-auto px-5 pt-6 pb-16 sm:pt-8 sm:pb-20">
+      <div class="max-w-4xl mx-auto px-5 pt-6 pb-16 sm:pt-8 sm:pb-20">
         <div class="text-center" data-io>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lime-400/15 border border-lime-400/35 text-lime-400 text-[11px] font-extrabold tracking-[0.14em] uppercase">
-            {{i:graduation-cap class="w-3.5 h-3.5"}} Capacitación
-          </span>
-          <h2 class="font-display text-[2rem] sm:text-[2.6rem] font-bold tracking-tight leading-[1.08] mt-4">
-            <span class="mask-up"><span>Lo que vas a</span></span>
-            <span class="mask-up l2"><span class="text-lime-400">aprender</span></span>
+          <h2 class="font-display text-[2rem] sm:text-[2.6rem] font-bold tracking-tight leading-[1.08]">
+            <span class="mask-up"><span>Lo que</span></span>
+            <span class="mask-up l2"><span class="text-lime-400">aprenderás</span></span>
           </h2>
+          <p class="text-[15px] text-navy-100/80 leading-relaxed mt-4 max-w-[44ch] mx-auto">Capacitación desde cero, antes de empezar las clases. Habilidades que te van a servir en toda la carrera.</p>
         </div>
 
-        <div id="acc" class="mt-9 space-y-3" data-stagger>
-          <div class="acc-item is-open rounded-2xl bg-white/[0.06] border border-white/12">
-            <button class="acc-btn w-full flex items-center gap-4 p-4 sm:p-5 text-left" aria-expanded="true">
-              <span class="acc-icon w-11 h-11 rounded-xl bg-lime-400 text-navy-950 grid place-items-center shrink-0">{{i:books class="w-6 h-6"}}</span>
-              <span class="flex-1 font-display text-base sm:text-lg font-bold leading-snug">Fundamentos de la investigación económica formativa</span>
-              <span class="acc-caret text-white/60">{{i:caret-down:bold class="w-5 h-5"}}</span>
-            </button>
-            <div class="acc-panel"><div><p class="px-4 sm:px-5 pb-5 pl-[76px] sm:pl-[84px] text-sm text-navy-100/80 leading-relaxed">Las bases para plantear, ordenar y escribir una investigación económica desde el primer paso.</p></div></div>
-          </div>
-          <div class="acc-item rounded-2xl bg-white/[0.06] border border-white/12">
-            <button class="acc-btn w-full flex items-center gap-4 p-4 sm:p-5 text-left" aria-expanded="false">
-              <span class="acc-icon w-11 h-11 rounded-xl bg-white/10 text-lime-400 grid place-items-center shrink-0">{{i:magnifying-glass-plus class="w-6 h-6"}}</span>
-              <span class="flex-1 font-display text-base sm:text-lg font-bold leading-snug">Búsqueda, lectura y organización de fuentes</span>
-              <span class="acc-caret text-white/60">{{i:caret-down:bold class="w-5 h-5"}}</span>
-            </button>
-            <div class="acc-panel"><div><p class="px-4 sm:px-5 pb-5 pl-[76px] sm:pl-[84px] text-sm text-navy-100/80 leading-relaxed">Encontrar fuentes confiables, leerlas con método y ordenarlas en matrices de lectura.</p></div></div>
-          </div>
-          <div class="acc-item rounded-2xl bg-white/[0.06] border border-white/12">
-            <button class="acc-btn w-full flex items-center gap-4 p-4 sm:p-5 text-left" aria-expanded="false">
-              <span class="acc-icon w-11 h-11 rounded-xl bg-white/10 text-gold-400 grid place-items-center shrink-0">{{i:sparkle class="w-6 h-6"}}</span>
-              <span class="flex-1 font-display text-base sm:text-lg font-bold leading-snug">Inteligencia artificial aplicada a la investigación</span>
-              <span class="acc-caret text-white/60">{{i:caret-down:bold class="w-5 h-5"}}</span>
-            </button>
-            <div class="acc-panel"><div><p class="px-4 sm:px-5 pb-5 pl-[76px] sm:pl-[84px] text-sm text-navy-100/80 leading-relaxed">Herramientas de IA para buscar, resumir y organizar información en cada etapa de tu investigación.</p></div></div>
-          </div>
-          <div class="acc-item rounded-2xl bg-white/[0.06] border border-white/12">
-            <button class="acc-btn w-full flex items-center gap-4 p-4 sm:p-5 text-left" aria-expanded="false">
-              <span class="acc-icon w-11 h-11 rounded-xl bg-white/10 text-lime-400 grid place-items-center shrink-0">{{i:microsoft-word-logo class="w-6 h-6"}}</span>
-              <span class="flex-1 font-display text-base sm:text-lg font-bold leading-snug">Microsoft Office y mecanografía</span>
-              <span class="acc-caret text-white/60">{{i:caret-down:bold class="w-5 h-5"}}</span>
-            </button>
-            <div class="acc-panel"><div><p class="px-4 sm:px-5 pb-5 pl-[76px] sm:pl-[84px] text-sm text-navy-100/80 leading-relaxed">Manejo práctico de Word, Excel y PowerPoint, y un curso de mecanografía para escribir más rápido y con precisión.</p></div></div>
-          </div>
+        <div class="grid sm:grid-cols-2 gap-3 mt-9" data-stagger>
+          <article class="learn rounded-3xl bg-white/[0.06] border border-white/12 p-5 sm:p-6">
+            <span class="w-12 h-12 rounded-2xl bg-lime-400 text-navy-950 grid place-items-center">{{i:magnifying-glass:fill class="w-6 h-6"}}</span>
+            <h3 class="font-display text-xl font-bold leading-snug mt-4">Investigación formativa</h3>
+            <p class="text-sm text-navy-100/80 leading-relaxed mt-1.5">Plantea, investiga y redacta tu propio trabajo, con método desde el primer paso.</p>
+          </article>
+
+          <article class="learn rounded-3xl bg-white/[0.06] border border-white/12 p-5 sm:p-6">
+            <div class="flex items-center gap-1.5">
+              <span class="w-12 h-12 rounded-2xl bg-white grid place-items-center">{{logo:claude class="w-7 h-7"}}</span>
+              <span class="w-12 h-12 rounded-2xl bg-white grid place-items-center text-[#0F0F0F]">{{logo:chatgpt class="w-7 h-7"}}</span>
+              <span class="w-12 h-12 rounded-2xl bg-white grid place-items-center">{{logo:antigravity class="w-7 h-7"}}</span>
+              <span class="w-12 h-12 rounded-2xl bg-white grid place-items-center">{{logo:perplexity class="w-7 h-7"}}</span>
+            </div>
+            <h3 class="font-display text-xl font-bold leading-snug mt-4">IA para investigar</h3>
+            <p class="text-sm text-navy-100/80 leading-relaxed mt-1.5">Busca, organiza y redacta con Claude, ChatGPT, Antigravity y Perplexity.</p>
+          </article>
+
+          <article class="learn rounded-3xl bg-white/[0.06] border border-white/12 p-5 sm:p-6">
+            <div class="flex items-center gap-1.5">
+              <span class="w-12 h-12 rounded-2xl bg-white grid place-items-center">{{logo:word class="w-7 h-7"}}</span>
+              <span class="w-12 h-12 rounded-2xl bg-white grid place-items-center">{{logo:excel class="w-7 h-7"}}</span>
+              <span class="w-12 h-12 rounded-2xl bg-white grid place-items-center">{{logo:powerpoint class="w-7 h-7"}}</span>
+            </div>
+            <h3 class="font-display text-xl font-bold leading-snug mt-4">Office nivel básico</h3>
+            <p class="text-sm text-navy-100/80 leading-relaxed mt-1.5">Word, Excel y PowerPoint para tus documentos, tablas y presentaciones.</p>
+            <p class="inline-flex items-center gap-1.5 text-[12px] font-bold text-gold-400 mt-3">{{i:certificate:fill class="w-4 h-4"}} Con certificación</p>
+          </article>
+
+          <article class="learn rounded-3xl bg-white/[0.06] border border-white/12 p-5 sm:p-6">
+            <span class="w-12 h-12 rounded-2xl bg-gold-400 text-gold-900 grid place-items-center">{{i:keyboard:fill class="w-6 h-6"}}</span>
+            <h3 class="font-display text-xl font-bold leading-snug mt-4">Mecanografía</h3>
+            <p class="text-sm text-navy-100/80 leading-relaxed mt-1.5">Escribe más rápido y sin errores.</p>
+            <p class="mt-3 rounded-xl bg-navy-950/60 border border-white/10 px-3 py-2.5 font-mono text-[12.5px] text-lime-400 min-h-[40px]"><span id="typing"></span></p>
+            <p class="inline-flex items-center gap-1.5 text-[12px] font-bold text-gold-400 mt-3">{{i:certificate:fill class="w-4 h-4"}} Con certificación</p>
+          </article>
         </div>
       </div>
       <div class="relative w-full leading-none -mb-px pointer-events-none">
@@ -671,15 +593,15 @@
       </div>
     </section>
 
-    <!-- CERTIFICADOS -->
-    <section class="bg-navy-50 px-5 pt-10 pb-14 sm:pt-14 sm:pb-20">
+    <!-- LO QUE RECIBIRAS -->
+    <section id="recibiras" class="bg-navy-50 px-5 pt-10 pb-14 sm:pt-14 sm:pb-20 scroll-mt-14">
       <div class="max-w-5xl mx-auto grid md:grid-cols-[0.85fr_1.15fr] gap-8 md:gap-14 items-center">
         <div data-io>
           <h2 class="font-display text-[2rem] sm:text-[2.6rem] font-bold text-navy-800 tracking-tight leading-[1.08]">
-            <span class="mask-up"><span>Lo que te</span></span>
-            <span class="mask-up l2"><span>llevas</span></span>
+            <span class="mask-up"><span>Lo que</span></span>
+            <span class="mask-up l2"><span>recibirás</span></span>
           </h2>
-          <p class="text-[15px] text-navy-700/80 leading-relaxed mt-4 max-w-[42ch]">Cuatro reconocimientos que respaldan tu semestre. Desliza las tarjetas para verlos.</p>
+          <p class="text-[15px] text-navy-700/80 leading-relaxed mt-4 max-w-[42ch]">Dos certificaciones y experiencia real que respaldan tu semestre. Desliza las tarjetas para verlas.</p>
           <div class="hidden md:flex items-center gap-2.5 mt-7">
             <button type="button" class="deck-prev press w-11 h-11 rounded-full bg-white border border-navy-100 text-navy-800 grid place-items-center shadow-sm" aria-label="Anterior">{{i:arrow-left:bold class="w-4 h-4"}}</button>
             <button type="button" class="deck-next press w-11 h-11 rounded-full bg-navy-800 text-white grid place-items-center shadow-md shadow-navy-800/25" aria-label="Siguiente">{{i:arrow-right:bold class="w-4 h-4"}}</button>
@@ -689,58 +611,48 @@
         <div data-reveal="fade">
           <div id="deck" class="deck mx-auto max-w-[420px]" aria-roledescription="carrusel" aria-label="Certificados">
             <!-- 1 -->
-            <article class="deck-card bg-white card-shadow p-6 flex flex-col" aria-label="Certificado de pasantía">
+            <article class="deck-card bg-white card-shadow p-6 flex flex-col" aria-label="Certificación Office nivel básico">
               <span class="cert-frame"></span>
               <div class="flex items-center justify-between relative">
-                <span class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-400 to-gold-700 text-gold-900 grid place-items-center shadow-md shadow-gold-700/30">{{i:certificate:fill class="w-6 h-6"}}</span>
-                <span class="px-2.5 py-1 rounded-full bg-navy-800 text-lime-400 text-[11px] font-extrabold">Pasantía</span>
+                <span class="flex items-center gap-1">
+                  <span class="logo-tile w-11 h-11 rounded-xl grid place-items-center">{{logo:word class="w-6 h-6"}}</span>
+                  <span class="logo-tile w-11 h-11 rounded-xl grid place-items-center">{{logo:excel class="w-6 h-6"}}</span>
+                  <span class="logo-tile w-11 h-11 rounded-xl grid place-items-center">{{logo:powerpoint class="w-6 h-6"}}</span>
+                </span>
+                <span class="px-2.5 py-1 rounded-full bg-navy-800 text-gold-200 text-[11px] font-extrabold">Certificación</span>
               </div>
-              <p class="mt-5 text-[11px] font-semibold text-navy-700/70">Certificado de pasantía otorgado a</p>
-              <p class="guest-name font-display text-3xl font-bold text-navy-800 tracking-tight leading-tight">Nicol</p>
-              <p class="mt-2 text-sm text-navy-700/80 leading-relaxed">Por su pasantía en el Área de Investigación y Administración de la Dirección de Carrera de Economía.</p>
+              <p class="mt-5 text-[11px] font-semibold text-navy-700/70">Certificación</p>
+              <p class="font-display text-[1.7rem] font-bold text-navy-800 tracking-tight leading-tight">Office nivel básico</p>
+              <p class="mt-2 text-sm text-navy-700/80 leading-relaxed">Word, Excel y PowerPoint.</p>
               <div class="mt-auto pt-3 border-t border-navy-100 flex items-center justify-between text-[11px] font-semibold text-navy-700/60">
-                <span>Economía UAGRM</span><span class="font-mono">1/2027</span>
+                <span>Otorgada a <span class="guest-name text-navy-800 font-bold">Nicol</span></span><span class="font-mono">1/2027</span>
               </div>
             </article>
             <!-- 2 -->
-            <article class="deck-card bg-white card-shadow p-6 flex flex-col" aria-label="Certificado de la Bitácora Económica">
+            <article class="deck-card bg-white card-shadow p-6 flex flex-col" aria-label="Certificación de mecanografía">
               <span class="cert-frame"></span>
               <div class="flex items-center justify-between relative">
-                <span class="w-12 h-12 rounded-full bg-lime-400 text-navy-950 grid place-items-center shadow-md shadow-lime-600/30">{{i:book-open-text:fill class="w-6 h-6"}}</span>
-                <span class="px-2.5 py-1 rounded-full bg-lime-100 text-lime-700 text-[11px] font-extrabold">Valor extracurricular</span>
+                <span class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-400 to-gold-700 text-gold-900 grid place-items-center shadow-md shadow-gold-700/30">{{i:keyboard:fill class="w-6 h-6"}}</span>
+                <span class="px-2.5 py-1 rounded-full bg-navy-800 text-gold-200 text-[11px] font-extrabold">Certificación</span>
               </div>
-              <p class="mt-5 text-[11px] font-semibold text-navy-700/70">Certificado de participación en la</p>
-              <p class="font-display text-[1.7rem] font-bold text-navy-800 tracking-tight leading-tight">Bitácora Económica</p>
-              <p class="mt-2 text-sm text-navy-700/80 leading-relaxed">Con horas de valor extracurricular como curso, para quienes concluyan sus bitácoras.</p>
+              <p class="mt-5 text-[11px] font-semibold text-navy-700/70">Certificación</p>
+              <p class="font-display text-[1.7rem] font-bold text-navy-800 tracking-tight leading-tight">Mecanografía</p>
+              <p class="mt-2 text-sm text-navy-700/80 leading-relaxed">Para escribir más rápido y sin errores.</p>
               <div class="mt-auto pt-3 border-t border-navy-100 flex items-center justify-between text-[11px] font-semibold text-navy-700/60">
-                <span>Otorgado a <span class="guest-name text-navy-800 font-bold">Nicol</span></span><span class="font-mono">1/2027</span>
+                <span>Otorgada a <span class="guest-name text-navy-800 font-bold">Nicol</span></span><span class="font-mono">1/2027</span>
               </div>
             </article>
             <!-- 3 -->
-            <article class="deck-card bg-white card-shadow p-6 flex flex-col" aria-label="Certificado de mecanografía">
-              <span class="cert-frame"></span>
+            <article class="deck-card navy-stage text-white card-shadow p-6 flex flex-col overflow-hidden" aria-label="Experiencia real">
               <div class="flex items-center justify-between relative">
-                <span class="w-12 h-12 rounded-full bg-navy-800 text-gold-400 grid place-items-center shadow-md shadow-navy-800/30">{{i:keyboard:fill class="w-6 h-6"}}</span>
-                <span class="px-2.5 py-1 rounded-full bg-gold-200 text-gold-800 text-[11px] font-extrabold">Según tu nivel</span>
+                <span class="w-12 h-12 rounded-full bg-lime-400 text-navy-950 grid place-items-center shadow-md shadow-black/30">{{i:briefcase:fill class="w-6 h-6"}}</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-gold-200 text-[11px] font-extrabold">Además</span>
               </div>
-              <p class="mt-5 text-[11px] font-semibold text-navy-700/70">Certificado del curso de</p>
-              <p class="font-display text-[1.7rem] font-bold text-navy-800 tracking-tight leading-tight">Mecanografía</p>
-              <p class="mt-2 text-sm text-navy-700/80 leading-relaxed">Reconoce el nivel que alcances durante el semestre.</p>
-              <div class="mt-auto pt-3 border-t border-navy-100 flex items-center justify-between text-[11px] font-semibold text-navy-700/60">
-                <span>Otorgado a <span class="guest-name text-navy-800 font-bold">Nicol</span></span><span class="font-mono">1/2027</span>
-              </div>
-            </article>
-            <!-- 4 -->
-            <article class="deck-card navy-stage text-white card-shadow p-6 flex flex-col overflow-hidden" aria-label="Primera publicación">
-              <div class="flex items-center justify-between relative">
-                <span class="w-12 h-12 rounded-full bg-gold-400 text-gold-900 grid place-items-center shadow-md shadow-black/30">{{i:newspaper:fill class="w-6 h-6"}}</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-gold-200 text-[11px] font-extrabold">Tu nombre publicado</span>
-              </div>
-              <p class="mt-5 text-[11px] font-semibold text-navy-100/70">La posibilidad de publicar</p>
-              <p class="font-display text-[1.7rem] font-bold tracking-tight leading-tight">Tu primera investigación</p>
-              <p class="mt-2 text-sm text-navy-100/80 leading-relaxed">Con tu nombre como autor, en la Bitácora Económica.</p>
+              <p class="mt-5 text-[11px] font-semibold text-navy-100/70">Para tu currículum</p>
+              <p class="font-display text-[1.7rem] font-bold tracking-tight leading-tight">Experiencia real en Dirección de Carrera</p>
+              <p class="mt-2 text-sm text-navy-100/80 leading-relaxed">Conocerás desde adentro cómo se gestiona la Carrera de Economía.</p>
               <div class="mt-auto pt-3 border-t border-white/10 flex items-center gap-2 text-[12px] font-semibold text-navy-100/80">
-                {{i:pen-nib class="w-4 h-4 text-lime-400"}} Autoría: <span class="guest-name text-white font-bold">Nicol</span>
+                {{i:pen-nib class="w-4 h-4 text-lime-400"}} Y tu investigación publicada
               </div>
             </article>
           </div>
@@ -749,7 +661,7 @@
             <div id="deck-dots" class="flex items-center gap-1.5" aria-hidden="true"></div>
             <button type="button" class="deck-next md:hidden press w-10 h-10 rounded-full bg-navy-800 text-white grid place-items-center" aria-label="Siguiente">{{i:arrow-right:bold class="w-4 h-4"}}</button>
           </div>
-          <p class="text-center text-[11px] text-navy-700/60 mt-3">Vista previa ilustrativa. El diseño final de cada certificado puede variar.</p>
+          <p class="text-center text-[11px] text-navy-700/60 mt-3">Vista previa ilustrativa. El diseño final de cada certificación puede variar.</p>
         </div>
       </div>
     </section>
@@ -920,57 +832,49 @@
         if (Invite.REDUCED) { el.classList.add("is-in"); return; }
         Invite.onceVisible(el, (t) => t.classList.add("is-in"), { threshold: 0.6, rootMargin: "0px 0px -12% 0px" });
       });
-      Invite.initAccordion($("#acc"));
-      initPanels();
+      initTopics();
+      initTyping();
       initDeck();
       Invite.initPass($("#pass"));
       Invite.initAccept($("#accept"), name);
     }
 
-    /* Seguimiento y labores */
-    function initPanels() {
-      const wrap = $("#panels");
-      const panels = [$("#p-seg"), $("#p-adm")];
-      const steps = $$("#flow .flow-step");
-      const nodes = $$("#flow .flow-node");
-      const fill = $("#flow .flow-fill");
-      const runner = $("#flow .flow-runner");
-      let step = 0, timer = null, visible = false;
-
-      function paint() {
-        nodes.forEach((n, i) => n.classList.toggle("is-on", i <= step));
-        fill.style.transform = `scaleX(${step / 2})`;
-        runner.style.transform = `translateX(${step * 50}%)`;
-      }
-      function loop() {
+    /* Temas de ejemplo que se alternan */
+    function initTopics() {
+      const el = $("#topic");
+      const topics = ["el empleo juvenil", "la inflación", "el comercio exterior", "la economía cruceña", "el emprendimiento", "las finanzas públicas"];
+      let i = 0, timer = 0, visible = false;
+      function tick() {
         clearTimeout(timer);
-        if (!visible || !panels[0].classList.contains("is-active")) return;
+        if (!visible || Invite.REDUCED) return;
         timer = setTimeout(() => {
-          step = (step + 1) % 4;
-          if (step === 3) { step = 0; nodes.forEach((n) => n.classList.remove("is-on")); fill.style.transform = "scaleX(0)"; runner.style.transform = "translateX(0)"; timer = setTimeout(() => { paint(); loop(); }, 500); return; }
-          paint();
-          loop();
-        }, step === 2 ? 2200 : 1300);
+          el.classList.add("is-out");
+          setTimeout(() => {
+            i = (i + 1) % topics.length;
+            el.textContent = topics[i];
+            el.classList.remove("is-out");
+            tick();
+          }, 280);
+        }, 2000);
       }
-      paint();
       if ("IntersectionObserver" in window) {
-        new IntersectionObserver((es) => { es.forEach((e) => { visible = e.isIntersecting; if (visible) loop(); else clearTimeout(timer); }); }, { threshold: 0.4 }).observe($("#flow"));
+        new IntersectionObserver((es) => es.forEach((e) => { visible = e.isIntersecting; tick(); }), { threshold: 0.5 }).observe(el);
       }
-      if (Invite.REDUCED) { step = 2; paint(); }
+    }
 
-      const tiles = $$("#adm-grid .adm-tile");
-      Invite.initSeg($("#seg"), async (i) => {
-        wrap.classList.add("is-out");
-        await Invite.wait(220);
-        panels.forEach((p, j) => p.classList.toggle("is-active", j === i));
-        if (i === 1 && !Invite.REDUCED) {
-          tiles.forEach((t, k) => {
-            t.animate([{ opacity: 0, transform: "translateY(12px) scale(0.97)" }, { opacity: 1, transform: "none" }], { duration: 520, delay: 60 * k, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" });
-          });
-        }
-        wrap.classList.remove("is-out");
-        loop();
-      });
+    /* Mecanografia: una linea que se escribe sola */
+    function initTyping() {
+      const el = $("#typing");
+      const text = `${name} escribe rápido y sin errores.`;
+      if (Invite.REDUCED) { el.textContent = text; return; }
+      Invite.onceVisible(el, () => {
+        el.parentElement.classList.add("typing-caret");
+        let i = 0;
+        (function type() {
+          el.textContent = text.slice(0, ++i);
+          if (i < text.length) setTimeout(type, 45 + Math.random() * 55);
+        })();
+      }, { threshold: 1 });
     }
 
     /* Mazo de certificados: arrastrar, deslizar o usar flechas */

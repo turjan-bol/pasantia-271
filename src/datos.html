@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0F223A">
-  <title>Tienes una invitación • Área de Análisis de Datos (CEAN) | Economía UAGRM 1/2027</title>
-  <meta name="description" content="Invitación a la pasantía del Área de Análisis de Datos del CEAN, Dirección de Carrera de Economía, UAGRM. Semestre 1/2027.">
+  <title>Tienes una invitación • Área de Análisis de Datos | Economía UAGRM 1/2027</title>
+  <meta name="description" content="Invitación a la pasantía del Área de Análisis de Datos, Dirección de Carrera de Economía, UAGRM. Semestre 1/2027.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -44,29 +44,10 @@
        ================================================================= */
     .hola { font-size: clamp(2.7rem, 12vw, 4.75rem); }
 
-    /* Flujo del CEAN con dato viajero */
-    .pipe { position: relative; }
-    .pipe-line { position: absolute; left: 12.5%; right: 12.5%; top: 27px; height: 2px; background: rgba(255, 255, 255, 0.14); border-radius: 2px; }
-    .pipe-runner { position: absolute; inset: 0; animation: pipeRun 4.8s var(--ease-in-out) infinite; }
-    .pipe-runner::before { content: ""; position: absolute; left: -6px; top: -5px; width: 12px; height: 12px; border-radius: 50%; background: #F6E27A; box-shadow: 0 0 0 5px rgba(246, 226, 122, 0.18); }
-    @keyframes pipeRun {
-      0% { transform: translateX(0); opacity: 0; }
-      6% { opacity: 1; }
-      22%, 30% { transform: translateX(33.33%); }
-      52%, 60% { transform: translateX(66.66%); }
-      82%, 92% { transform: translateX(100%); opacity: 1; }
-      100% { transform: translateX(100%); opacity: 0; }
-    }
-    .pipe-node { animation: nodePulse 4.8s ease-in-out infinite; animation-delay: var(--pd); }
-    @keyframes nodePulse {
-      0%, 100% { background: #1C3858; color: #A1C945; transform: none; }
-      4%, 16% { background: #A1C945; color: #0A1626; transform: scale(1.08); }
-    }
-
     /* Transformador del dato */
     .steps { position: relative; }
     .steps-ind {
-      position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 5);
+      position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 4);
       border-radius: 14px; background: #193251; box-shadow: 0 8px 18px -8px rgba(25, 50, 81, 0.6);
       transition: transform 480ms var(--ease-out);
     }
@@ -99,6 +80,10 @@
     .ov-lines path { stroke-dasharray: 6 5; }
     .cap { transition: opacity 260ms ease, filter 260ms ease, transform 320ms var(--ease-out); }
     .cap.is-out { opacity: 0; filter: blur(4px); transform: translateY(6px); }
+    .spark-path { stroke-dasharray: 260; stroke-dashoffset: 260; transition: stroke-dashoffset 1400ms var(--ease-out) 300ms; }
+    .spark-area { opacity: 0; transition: opacity 700ms ease 1100ms; }
+    .produce.is-in .spark-path { stroke-dashoffset: 0; }
+    .produce.is-in .spark-area { opacity: 1; }
     .autoplay-bar { height: 2px; background: #A1C945; transform-origin: left; transform: scaleX(0); }
     .autoplay-bar.is-run { animation: autobar var(--dur) linear forwards; }
     @keyframes autobar { to { transform: scaleX(1); } }
@@ -109,12 +94,14 @@
     .snap > * { scroll-snap-align: center; }
     .tool-dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.25); transition: width 350ms var(--ease-out), background-color 300ms ease; }
     .tool-dot.is-on { width: 24px; background: #A1C945; }
+    .logo-tile { background: #F3F6FA; border: 1px solid #E5ECF4; box-shadow: 0 8px 18px -12px rgba(25, 50, 81, 0.45); }
     .tool-card { transition: transform 500ms var(--ease-out), opacity 400ms ease; }
     .tool-card:not(.is-active) { transform: scale(0.95); opacity: 0.7; }
 
-    /* Linea de autoria que se escribe */
-    .caret::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px; background: #A1C945; animation: blink 1s steps(1) infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
+    .cert { transition: transform 620ms var(--ease-out), box-shadow 400ms ease; box-shadow: 0 18px 36px -22px rgba(25, 50, 81, 0.5); }
+    .cert-frame { position: absolute; inset: 9px; border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.55); pointer-events: none; }
+    .cert.is-back { transform: translate(14px, -12px) rotate(2.5deg) scale(0.95); box-shadow: none; }
+    .cert.is-front { transform: none; }
 
     .barcode span { display: block; height: 100%; background: #1E1403; border-radius: 1px; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
@@ -134,8 +121,8 @@
       <div class="flex items-center gap-2.5">
         <span class="w-9 h-9 rounded-xl bg-lime-400 text-navy-950 grid place-items-center shadow-md shadow-lime-400/20">{{i:chart-line-up:bold class="w-5 h-5"}}</span>
         <span class="leading-tight">
-          <span class="block text-[13px] font-extrabold">CEAN</span>
-          <span class="block text-[11px] font-semibold text-white/60">Carrera de Economía, UAGRM</span>
+          <span class="block text-[13px] font-extrabold">Carrera de Economía</span>
+          <span class="block text-[11px] font-semibold text-white/60">FCEE, UAGRM</span>
         </span>
       </div>
       <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 font-mono text-[11px] font-bold">1/2027</span>
@@ -179,7 +166,7 @@
       <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <span class="w-7 h-7 rounded-lg bg-lime-400 text-navy-950 grid place-items-center shrink-0">{{i:chart-line-up:bold class="w-4 h-4"}}</span>
-          <span class="text-[12px] sm:text-[13px] font-extrabold text-navy-800 truncate">Análisis de Datos · CEAN</span>
+          <span class="text-[12px] sm:text-[13px] font-extrabold text-navy-800 truncate">Área de Análisis de Datos</span>
         </div>
         <button id="btn-cover" type="button" class="press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-50 border border-navy-100 text-xs font-bold text-navy-800 shrink-0">
           {{i:chart-scatter class="w-4 h-4 text-lime-600"}}
@@ -221,38 +208,34 @@
             Área de Análisis de Datos
           </span>
           <p class="text-[15px] sm:text-base text-navy-100/90 leading-relaxed mt-3">
-            Forma parte del <strong class="text-white">CEAN</strong>, el <strong class="text-white">Centro de Estadística Aplicada a Economía y Negocios</strong>: una iniciativa de la Dirección de Carrera para recopilar, procesar, analizar y difundir <strong class="text-lime-400">estadísticas locales y nacionales</strong>.
+            Convertirás datos en <strong class="text-white">información útil</strong>: recopilarás <strong class="text-white">estadísticas económicas locales y nacionales</strong> y las transformarás en <strong class="text-lime-400">cuadros, gráficos y tableros</strong>.
           </p>
-          <div class="flex flex-wrap gap-2 mt-4 pt-4 border-t border-white/10">
-            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold">{{i:users-three class="w-4 h-4 text-lime-400"}} Junto a docentes y estudiantes responsables</span>
-          </div>
         </div>
 
-        <!-- Flujo del centro -->
-        <div class="hero-in pipe mt-7 rounded-3xl bg-white/[0.04] border border-white/10 px-2 pt-4 pb-4" style="--d: 1050" aria-label="Recopilar, procesar, analizar y difundir">
-          <div class="relative">
-            <div class="pipe-line"><span class="pipe-runner block"></span></div>
-            <div class="grid grid-cols-4 relative">
-              <div class="flex flex-col items-center gap-2"><span class="pipe-node w-[54px] h-[54px] rounded-2xl grid place-items-center border border-white/10" style="--pd: 0s">{{i:database class="w-6 h-6"}}</span><span class="text-[12px] font-bold">Recopilar</span></div>
-              <div class="flex flex-col items-center gap-2"><span class="pipe-node w-[54px] h-[54px] rounded-2xl grid place-items-center border border-white/10" style="--pd: 0.87s">{{i:funnel-simple class="w-6 h-6"}}</span><span class="text-[12px] font-bold">Procesar</span></div>
-              <div class="flex flex-col items-center gap-2"><span class="pipe-node w-[54px] h-[54px] rounded-2xl grid place-items-center border border-white/10" style="--pd: 2.31s">{{i:chart-line-up class="w-6 h-6"}}</span><span class="text-[12px] font-bold">Analizar</span></div>
-              <div class="flex flex-col items-center gap-2"><span class="pipe-node w-[54px] h-[54px] rounded-2xl grid place-items-center border border-white/10" style="--pd: 3.75s">{{i:share-network class="w-6 h-6"}}</span><span class="text-[12px] font-bold">Difundir</span></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-in mt-8" style="--d: 1200">
+        <div class="hero-in mt-8" style="--d: 1050">
           <div class="banner-2027 inline-flex items-center gap-2.5 px-5 py-2.5 rounded-2xl">
             {{i:calendar-star class="w-5 h-5 text-gold-400"}}
             <span class="font-display text-base sm:text-lg font-bold gold-text">¡Empecemos este 2027 en equipo!</span>
           </div>
         </div>
 
-        <div class="hero-in mt-8" style="--d: 1350">
-          <a href="#dato" class="press inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-lime-400 text-navy-950 text-sm font-extrabold shadow-lg shadow-lime-400/20">
-            <span>Mira cómo trabajarás</span>
-            <span class="nudge inline-block">{{i:arrow-down:bold class="w-4 h-4"}}</span>
-          </a>
+        <!-- Indice de la invitacion -->
+        <div class="hero-in mt-8 text-left" style="--d: 1200">
+          <p class="text-center text-sm font-semibold text-navy-100/75">Tu invitación incluye</p>
+          <div class="grid grid-cols-3 gap-2 sm:gap-3 mt-3">
+            <a href="#haras" class="idx press lift-hover rounded-2xl min-h-[118px] bg-white/[0.07] border border-white/15 p-3 sm:p-4 flex flex-col gap-2.5">
+              <span class="flex items-center justify-between gap-2"><span class="w-9 h-9 rounded-xl bg-lime-400 text-navy-950 grid place-items-center">{{i:briefcase:fill class="w-5 h-5"}}</span><span class="font-display text-[1.9rem] font-bold leading-none text-white/90 tabular-nums">3</span></span>
+              <span class="mt-auto font-display text-[14px] sm:text-base font-bold leading-tight">Lo que harás</span>
+            </a>
+            <a href="#aprenderas" class="idx press lift-hover rounded-2xl min-h-[118px] bg-white/[0.07] border border-white/15 p-3 sm:p-4 flex flex-col gap-2.5">
+              <span class="flex items-center justify-between gap-2"><span class="w-9 h-9 rounded-xl bg-white text-navy-900 grid place-items-center">{{i:graduation-cap:fill class="w-5 h-5"}}</span><span class="font-display text-[1.9rem] font-bold leading-none text-white/90 tabular-nums">4</span></span>
+              <span class="mt-auto font-display text-[14px] sm:text-base font-bold leading-tight">Lo que aprenderás</span>
+            </a>
+            <a href="#recibiras" class="idx press lift-hover rounded-2xl min-h-[118px] bg-white/[0.07] border border-gold-400/40 p-3 sm:p-4 flex flex-col gap-2.5">
+              <span class="flex items-center justify-between gap-2"><span class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-700 text-gold-900 grid place-items-center">{{i:certificate:fill class="w-5 h-5"}}</span><span class="font-display text-[1.9rem] font-bold leading-none text-white/90 tabular-nums">2</span></span>
+              <span class="mt-auto font-display text-[14px] sm:text-base font-bold leading-tight">Lo que recibirás</span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -264,46 +247,38 @@
       </div>
     </section>
 
-    <!-- DEL DATO CRUDO AL BOLETIN -->
-    <section id="dato" class="bg-navy-50 px-5 pt-12 pb-16 sm:pt-16 sm:pb-20 scroll-mt-14">
+    <!-- LO QUE HARAS -->
+    <section id="haras" class="bg-navy-50 px-5 pt-12 pb-16 sm:pt-16 sm:pb-20 scroll-mt-14">
       <div class="max-w-3xl mx-auto">
         <div class="text-center" data-io>
           <h2 class="font-display text-[2rem] sm:text-[2.6rem] font-bold text-navy-800 tracking-tight leading-[1.08]">
-            <span class="mask-up"><span>Del dato crudo</span></span>
-            <span class="mask-up l2"><span>al <span class="text-lime-600">boletín</span></span></span>
+            <span class="mask-up"><span>Lo que harás</span></span>
           </h2>
-          <p class="text-[15px] text-navy-700/80 leading-relaxed mt-4 max-w-[44ch] mx-auto">Así viaja un dato por tus manos. Toca cada paso o deja que avance solo.</p>
+          <p class="text-[15px] text-navy-700/80 leading-relaxed mt-4 max-w-[44ch] mx-auto">Así viaja un dato por tus manos, de la fuente oficial a la investigación. Toca cada paso o deja que avance solo.</p>
         </div>
 
         <div class="mt-8 rounded-[28px] bg-white border border-navy-100 card-shadow p-3 sm:p-4" data-reveal="fade">
-          <div id="steps" class="steps grid grid-cols-5 p-1 rounded-2xl bg-navy-50 border border-navy-100" role="tablist" aria-label="Pasos del trabajo con datos">
+          <div id="steps" class="steps grid grid-cols-4 p-1 rounded-2xl bg-navy-50 border border-navy-100" role="tablist" aria-label="Tus funciones en el área">
             <span class="steps-ind" aria-hidden="true"></span>
-            <button class="step-btn press flex flex-col items-center gap-1 py-2 rounded-xl" role="tab">{{i:database class="w-5 h-5"}}<span class="text-[10.5px] sm:text-xs font-bold">Recopilar</span></button>
-            <button class="step-btn press flex flex-col items-center gap-1 py-2 rounded-xl" role="tab">{{i:broom class="w-5 h-5"}}<span class="text-[10.5px] sm:text-xs font-bold">Limpiar</span></button>
-            <button class="step-btn press flex flex-col items-center gap-1 py-2 rounded-xl" role="tab">{{i:chart-bar class="w-5 h-5"}}<span class="text-[10.5px] sm:text-xs font-bold">Graficar</span></button>
-            <button class="step-btn press flex flex-col items-center gap-1 py-2 rounded-xl" role="tab">{{i:newspaper-clipping class="w-5 h-5"}}<span class="text-[10.5px] sm:text-xs font-bold">Difundir</span></button>
-            <button class="step-btn press flex flex-col items-center gap-1 py-2 rounded-xl" role="tab">{{i:share-network class="w-5 h-5"}}<span class="text-[10.5px] sm:text-xs font-bold">Apoyar</span></button>
+            <button class="step-btn press flex flex-col items-center gap-1 py-2 rounded-xl" role="tab">{{i:database class="w-5 h-5"}}<span class="text-[11px] sm:text-xs font-bold">Recopilar</span></button>
+            <button class="step-btn press flex flex-col items-center gap-1 py-2 rounded-xl" role="tab">{{i:funnel-simple class="w-5 h-5"}}<span class="text-[11px] sm:text-xs font-bold">Procesar</span></button>
+            <button class="step-btn press flex flex-col items-center gap-1 py-2 rounded-xl" role="tab">{{i:presentation-chart class="w-5 h-5"}}<span class="text-[11px] sm:text-xs font-bold">Visualizar</span></button>
+            <button class="step-btn press flex flex-col items-center gap-1 py-2 rounded-xl" role="tab">{{i:book-open-text class="w-5 h-5"}}<span class="text-[11px] sm:text-xs font-bold">Apoyar</span></button>
           </div>
 
           <div id="stage" class="stage mt-3 rounded-2xl bg-navy-50/60 border border-navy-100" aria-hidden="true">
-            <!-- Boletin -->
-            <div class="ov ov-bulletin rounded-xl bg-white border border-navy-100 shadow-sm" data-ov="3">
-              <div class="absolute top-0 inset-x-0 h-1 rounded-t-xl bg-gradient-to-r from-navy-800 via-lime-400 to-gold-500"></div>
-              <div class="p-4 pr-0 w-[50%]">
-                <span class="inline-flex items-center gap-1 text-[10px] font-extrabold text-lime-700">{{i:chart-line-up:bold class="w-3.5 h-3.5"}} CEAN</span>
-                <p class="font-display text-[15px] font-bold text-navy-800 leading-tight mt-1.5">Boletín estadístico</p>
-                <p class="text-[10.5px] text-navy-700/70 mt-1 leading-snug">Indicadores locales y nacionales</p>
-                <p class="text-[10.5px] font-semibold text-navy-700/80 mt-3">Colaboración:<br><span class="guest-name font-bold text-navy-800">Rosita</span></p>
-              </div>
+            <!-- Herramientas del tablero -->
+            <div class="ov left-3.5 top-3.5 inline-flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-xl bg-white border border-navy-100 shadow-sm" data-ov="2">
+              <span class="w-7 h-7 rounded-lg bg-navy-50 grid place-items-center">{{logo:excel class="w-5 h-5"}}</span>
+              <span class="w-7 h-7 rounded-lg bg-navy-50 grid place-items-center">{{logo:powerbi class="w-5 h-5"}}</span>
+              <span class="text-[11px] font-bold text-navy-800 leading-tight">Excel y<br>Power BI</span>
             </div>
-            <!-- Proyectos -->
-            <div class="ov ov-links inset-0" data-ov="4">
-              <svg class="ov-lines absolute inset-0 w-full h-full" aria-hidden="true"><path id="ln1" fill="none" stroke="#A1C945" stroke-width="2"/><path id="ln2" fill="none" stroke="#D4AF37" stroke-width="2"/></svg>
-              <div class="ln-card absolute left-3 top-3 rounded-xl bg-navy-800 text-white px-3 py-2.5 flex items-center gap-2 shadow-md shadow-navy-800/25">
-                {{i:book-open-text:fill class="w-4 h-4 text-lime-400 shrink-0"}}<span class="text-[11.5px] font-bold leading-tight">Bitácora<br>Económica</span>
-              </div>
-              <div class="ln-card absolute right-3 top-3 rounded-xl bg-white border border-navy-100 text-navy-800 px-3 py-2.5 flex items-center gap-2 shadow-sm">
-                {{i:magnifying-glass class="w-4 h-4 text-gold-700 shrink-0"}}<span class="text-[11.5px] font-bold leading-tight">Otros proyectos<br>de investigación</span>
+            <!-- Bitacora -->
+            <div class="ov ov-links inset-0" data-ov="3">
+              <svg class="ov-lines absolute inset-0 w-full h-full" aria-hidden="true"><path id="ln1" fill="none" stroke="#A1C945" stroke-width="2"/></svg>
+              <div class="ln-card absolute left-1/2 -translate-x-1/2 top-4 rounded-xl bg-navy-800 text-white pl-2.5 pr-3.5 py-2.5 flex items-center gap-2.5 shadow-md shadow-navy-800/25 whitespace-nowrap">
+                <span class="w-8 h-8 rounded-lg bg-lime-400 text-navy-950 grid place-items-center shrink-0">{{i:book-open-text:fill class="w-4 h-4"}}</span>
+                <span class="leading-tight"><span class="block text-[12.5px] font-bold">Bitácora Económica</span><span class="block text-[10.5px] font-semibold text-navy-100/70">Datos y gráficos de <span class="guest-name">Rosita</span></span></span>
               </div>
             </div>
             <div class="dm" style="--k:0"><span class="dm-label"></span><span class="dm-axis"></span></div>
@@ -324,11 +299,35 @@
           </div>
           <div class="mx-2 sm:mx-3 mb-1 h-[2px] rounded bg-navy-100 overflow-hidden"><div id="autobar" class="autoplay-bar"></div></div>
         </div>
+
+        <!-- Lo que produciras -->
+        <div class="produce mt-5 rounded-[28px] navy-stage text-white p-6 sm:p-8 relative overflow-hidden" data-io data-threshold="0.4">
+          <div class="relative grid sm:grid-cols-[1fr_auto] gap-6 items-center">
+            <div>
+              <p class="inline-flex items-center gap-2 text-lime-400 text-[13px] font-extrabold">{{i:trophy class="w-5 h-5"}} Lo que producirás</p>
+              <p class="font-display text-[1.45rem] sm:text-[1.7rem] font-bold leading-snug mt-3">Cuadros y tableros con datos económicos actualizados, <span class="text-lime-400">hechos por ti.</span></p>
+              <p class="text-sm text-navy-100/80 leading-relaxed mt-2.5 max-w-[46ch]">Trabajo concreto que vas a poder mostrar, y que sirve de base a la investigación de la Carrera.</p>
+            </div>
+            <div class="spark rounded-2xl bg-white text-navy-800 p-4 w-full sm:w-[220px] shadow-xl shadow-black/20">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-navy-700/70">Indicador clave</span>
+                <span class="flex items-center gap-1">{{logo:excel class="w-4 h-4"}}{{logo:powerbi class="w-4 h-4"}}</span>
+              </div>
+              <p class="font-display text-2xl font-bold mt-1 tabular-nums"><span data-count data-to="61">61</span><span class="text-sm text-lime-600 font-bold ml-1.5">+8,9%</span></p>
+              <svg class="spark-line w-full h-12 mt-1" viewBox="0 0 200 48" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                <path class="spark-area" d="M2 36 L40 30 L78 33 L116 22 L154 16 L198 6 L198 48 L2 48 Z" fill="url(#sparkG)"/>
+                <path class="spark-path" d="M2 36 L40 30 L78 33 L116 22 L154 16 L198 6" stroke="#769D21" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs><linearGradient id="sparkG" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#A1C945" stop-opacity="0.35"/><stop offset="1" stop-color="#A1C945" stop-opacity="0"/></linearGradient></defs>
+              </svg>
+              <p class="text-[10px] font-semibold text-navy-700/50 mt-1">Ejemplo ilustrativo</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- CAPACITACION -->
-    <section class="navy-deep relative text-white overflow-hidden">
+    <!-- LO QUE APRENDERAS -->
+    <section id="aprenderas" class="navy-deep relative text-white overflow-hidden scroll-mt-14">
       <div class="relative w-full leading-none -mt-px pointer-events-none">
         <svg class="wave h-12 sm:h-16" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
           <path fill="#F3F6FA" d="M0,0 L1440,0 L1440,38 C1180,88 900,10 620,52 C380,88 160,40 0,64 Z"></path>
@@ -337,40 +336,38 @@
       </div>
       <div class="pt-6 pb-14 sm:pt-8 sm:pb-20">
         <div class="max-w-3xl mx-auto px-5 text-center" data-io>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lime-400/15 border border-lime-400/35 text-lime-400 text-[11px] font-extrabold tracking-[0.14em] uppercase">
-            {{i:graduation-cap class="w-3.5 h-3.5"}} Capacitación
-          </span>
-          <h2 class="font-display text-[2rem] sm:text-[2.6rem] font-bold tracking-tight leading-[1.08] mt-4">
-            <span class="mask-up"><span>Herramientas que</span></span>
-            <span class="mask-up l2"><span class="text-lime-400">pide el mercado</span></span>
+          <h2 class="font-display text-[2rem] sm:text-[2.6rem] font-bold tracking-tight leading-[1.08]">
+            <span class="mask-up"><span>Lo que</span></span>
+            <span class="mask-up l2"><span class="text-lime-400">aprenderás</span></span>
           </h2>
+          <p class="text-[15px] text-navy-100/80 leading-relaxed mt-4 max-w-[44ch] mx-auto">Te capacitamos en las herramientas que hoy pide el mercado laboral, y las usarás con datos reales.</p>
         </div>
 
         <div id="tools" class="snap relative flex gap-4 overflow-x-auto px-[11vw] sm:px-[calc(50vw-190px)] mt-9 pb-2" data-reveal="fade">
           <article class="tool-card shrink-0 w-[78vw] max-w-[380px] rounded-3xl bg-white text-navy-800 p-6 flex flex-col min-h-[250px]">
-            <span class="w-14 h-14 rounded-2xl bg-[#1D6F42] text-white grid place-items-center shadow-md shadow-[#1D6F42]/30">{{i:microsoft-excel-logo:fill class="w-8 h-8"}}</span>
-            <h3 class="font-display text-xl font-bold mt-5 leading-snug">Excel aplicado</h3>
-            <p class="text-sm text-navy-700/80 leading-relaxed mt-2">Tablas, fórmulas y gráficos para trabajar series estadísticas reales.</p>
+            <span class="logo-tile w-16 h-16 rounded-2xl grid place-items-center">{{logo:excel class="w-10 h-10"}}</span>
+            <h3 class="font-display text-xl font-bold mt-5 leading-snug">Excel intermedio</h3>
+            <p class="text-sm text-navy-700/80 leading-relaxed mt-2">Fórmulas y tablas dinámicas para trabajar series estadísticas con soltura.</p>
+            <p class="mt-auto pt-4 inline-flex items-center gap-1.5 text-[12px] font-bold text-gold-700">{{i:certificate:fill class="w-4 h-4"}} Con certificación</p>
           </article>
           <article class="tool-card shrink-0 w-[78vw] max-w-[380px] rounded-3xl bg-white text-navy-800 p-6 flex flex-col min-h-[250px]">
-            <span class="w-14 h-14 rounded-2xl bg-lime-400 text-navy-950 grid place-items-center shadow-md shadow-lime-600/30">{{i:broom:fill class="w-8 h-8"}}</span>
-            <h3 class="font-display text-xl font-bold mt-5 leading-snug">Limpieza y control de calidad de datos</h3>
-            <p class="text-sm text-navy-700/80 leading-relaxed mt-2">Detectar errores, unificar formatos y dejar cada base lista para usar.</p>
+            <span class="w-16 h-16 rounded-2xl bg-lime-400 text-navy-950 grid place-items-center shadow-md shadow-lime-600/25">{{i:funnel:fill class="w-9 h-9"}}</span>
+            <h3 class="font-display text-xl font-bold mt-5 leading-snug">Limpieza de datos</h3>
+            <p class="text-sm text-navy-700/80 leading-relaxed mt-2">Ordena y prepara tus bases: errores corregidos, formatos unificados y todo listo para analizar.</p>
           </article>
           <article class="tool-card shrink-0 w-[78vw] max-w-[380px] rounded-3xl bg-white text-navy-800 p-6 flex flex-col min-h-[250px]">
-            <span class="w-14 h-14 rounded-2xl bg-[#F2C811] text-[#252423] grid place-items-center shadow-md shadow-[#F2C811]/30">{{i:chart-bar:fill class="w-8 h-8"}}</span>
+            <span class="logo-tile w-16 h-16 rounded-2xl grid place-items-center">{{logo:powerbi class="w-10 h-10"}}</span>
             <h3 class="font-display text-xl font-bold mt-5 leading-snug">Power BI</h3>
-            <p class="text-sm text-navy-700/80 leading-relaxed mt-2">Tableros interactivos de indicadores, de los datos a la visualización.</p>
+            <p class="text-sm text-navy-700/80 leading-relaxed mt-2">Tableros interactivos que muestran los indicadores clave de un vistazo.</p>
+            <p class="mt-auto pt-4 inline-flex items-center gap-1.5 text-[12px] font-bold text-gold-700">{{i:certificate:fill class="w-4 h-4"}} Con certificación</p>
           </article>
           <article class="tool-card shrink-0 w-[78vw] max-w-[380px] rounded-3xl bg-white text-navy-800 p-6 flex flex-col min-h-[250px]">
-            <span class="w-14 h-14 rounded-2xl bg-navy-800 text-gold-400 grid place-items-center shadow-md shadow-navy-800/30">{{i:sparkle:fill class="w-8 h-8"}}</span>
-            <h3 class="font-display text-xl font-bold mt-5 leading-snug">IA aplicada al análisis de datos</h3>
-            <p class="text-sm text-navy-700/80 leading-relaxed mt-2">Herramientas de inteligencia artificial para procesar y analizar información más rápido.</p>
-          </article>
-          <article class="tool-card shrink-0 w-[78vw] max-w-[380px] rounded-3xl bg-white text-navy-800 p-6 flex flex-col min-h-[250px]">
-            <span class="w-14 h-14 rounded-2xl bg-gold-200 text-gold-800 grid place-items-center shadow-md shadow-gold-700/20">{{i:bank:fill class="w-8 h-8"}}</span>
-            <h3 class="font-display text-xl font-bold mt-5 leading-snug">Fuentes estadísticas oficiales</h3>
-            <p class="text-sm text-navy-700/80 leading-relaxed mt-2">Dónde están los datos oficiales y cómo leer cada indicador.</p>
+            <span class="flex items-center">
+              <span class="logo-tile w-16 h-16 rounded-2xl grid place-items-center relative z-[1]">{{logo:claude class="w-9 h-9"}}</span>
+              <span class="logo-tile w-16 h-16 rounded-2xl grid place-items-center -ml-3 ring-4 ring-white">{{logo:antigravity class="w-9 h-9"}}</span>
+            </span>
+            <h3 class="font-display text-xl font-bold mt-5 leading-snug">IA para el análisis</h3>
+            <p class="text-sm text-navy-700/80 leading-relaxed mt-2">Herramientas de inteligencia artificial que aceleran tu trabajo con datos.</p>
           </article>
         </div>
         <div class="flex items-center justify-center gap-4 mt-6">
@@ -387,48 +384,71 @@
       </div>
     </section>
 
-    <!-- LO QUE TE LLEVAS -->
-    <section class="bg-navy-50 px-5 pt-10 pb-14 sm:pt-14 sm:pb-20">
+    <!-- LO QUE RECIBIRAS -->
+    <section id="recibiras" class="bg-navy-50 px-5 pt-10 pb-14 sm:pt-14 sm:pb-20 scroll-mt-14">
       <div class="max-w-5xl mx-auto">
-        <h2 class="font-display text-[2rem] sm:text-[2.6rem] font-bold text-navy-800 tracking-tight leading-[1.08]" data-io>
-          <span class="mask-up"><span>Lo que te llevas</span></span>
-        </h2>
+        <div data-io>
+          <h2 class="font-display text-[2rem] sm:text-[2.6rem] font-bold text-navy-800 tracking-tight leading-[1.08]">
+            <span class="mask-up"><span>Lo que recibirás</span></span>
+          </h2>
+          <p class="text-[15px] text-navy-700/80 leading-relaxed mt-3 max-w-[48ch]">Tu esfuerzo tiene respaldo: dos certificaciones y experiencia real para tu currículum.</p>
+        </div>
 
         <div class="grid md:grid-cols-5 gap-3 mt-7" data-stagger>
-          <!-- Certificado -->
-          <article class="md:col-span-3 md:row-span-2 relative rounded-3xl bg-white border border-navy-100 card-shadow p-6 sm:p-8 overflow-hidden">
-            <span class="absolute inset-[10px] rounded-[18px] border border-gold-500/50 pointer-events-none"></span>
-            <div class="relative flex items-start justify-between gap-3">
-              <span class="w-14 h-14 rounded-full bg-gradient-to-br from-gold-400 to-gold-700 text-gold-900 grid place-items-center shadow-md shadow-gold-700/30">{{i:certificate:fill class="w-7 h-7"}}</span>
-              <span class="px-2.5 py-1 rounded-full bg-navy-800 text-lime-400 text-[11px] font-extrabold">CEAN · 1/2027</span>
+          <!-- Certificaciones -->
+          <article class="md:col-span-3 md:row-span-2 rounded-3xl bg-white border border-navy-100 card-shadow p-5 sm:p-7 flex flex-col">
+            <div class="flex items-center justify-between gap-3">
+              <p class="font-display text-lg font-bold text-navy-800">Dos certificaciones</p>
+              <button id="cert-swap" type="button" class="press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-800 text-white text-xs font-bold">
+                {{i:arrows-left-right:bold class="w-3.5 h-3.5 text-lime-400"}}<span>Ver la otra</span>
+              </button>
             </div>
-            <p class="relative mt-6 text-xs font-semibold text-navy-700/70">Certificado de pasantía otorgado a</p>
-            <p class="relative guest-name font-display text-4xl sm:text-5xl font-bold text-navy-800 tracking-tight leading-tight">Rosita</p>
-            <p class="relative mt-3 text-[15px] text-navy-700/80 leading-relaxed max-w-[40ch]">Por su pasantía en el Área de Análisis de Datos del Centro de Estadística Aplicada a Economía y Negocios.</p>
-            <div class="relative mt-6 pt-4 border-t border-navy-100 flex items-center justify-between gap-3 text-[11px] font-semibold text-navy-700/60">
-              <span>Dirección de Carrera de Economía</span>
-              <span class="inline-flex items-center gap-1 text-lime-700">{{i:seal-check:fill class="w-4 h-4"}} UAGRM</span>
+            <div id="certs" class="certs relative mt-5 flex-1 min-h-[262px]" aria-live="polite">
+              <div class="cert absolute inset-x-0 top-3 rounded-2xl bg-white border border-navy-100 p-5 sm:p-6 overflow-hidden" data-cert="0">
+                <span class="cert-frame"></span>
+                <div class="relative flex items-start justify-between gap-3">
+                  <span class="logo-tile w-14 h-14 rounded-2xl grid place-items-center">{{logo:powerbi class="w-9 h-9"}}</span>
+                  <span class="px-2.5 py-1 rounded-full bg-navy-800 text-gold-200 text-[11px] font-extrabold">Certificación</span>
+                </div>
+                <p class="relative font-display text-[1.75rem] font-bold text-navy-800 tracking-tight leading-tight mt-4">Power BI</p>
+                <p class="relative text-[12.5px] font-semibold text-navy-700/70 mt-2">Otorgada a <span class="guest-name font-bold text-navy-800">Rosita</span></p>
+                <div class="relative mt-5 pt-3 border-t border-navy-100 flex items-center justify-between gap-3 text-[11px] font-semibold text-navy-700/60">
+                  <span>Dirección de Carrera de Economía</span><span class="font-mono">1/2027</span>
+                </div>
+              </div>
+              <div class="cert absolute inset-x-0 top-3 rounded-2xl bg-white border border-navy-100 p-5 sm:p-6 overflow-hidden" data-cert="1">
+                <span class="cert-frame"></span>
+                <div class="relative flex items-start justify-between gap-3">
+                  <span class="logo-tile w-14 h-14 rounded-2xl grid place-items-center">{{logo:excel class="w-9 h-9"}}</span>
+                  <span class="px-2.5 py-1 rounded-full bg-navy-800 text-gold-200 text-[11px] font-extrabold">Certificación</span>
+                </div>
+                <p class="relative font-display text-[1.75rem] font-bold text-navy-800 tracking-tight leading-tight mt-4">Excel intermedio</p>
+                <p class="relative text-[12.5px] font-semibold text-navy-700/70 mt-2">Otorgada a <span class="guest-name font-bold text-navy-800">Rosita</span></p>
+                <div class="relative mt-5 pt-3 border-t border-navy-100 flex items-center justify-between gap-3 text-[11px] font-semibold text-navy-700/60">
+                  <span>Dirección de Carrera de Economía</span><span class="font-mono">1/2027</span>
+                </div>
+              </div>
             </div>
-            <p class="relative mt-4 text-[10.5px] text-navy-700/50">Vista previa ilustrativa.</p>
+            <p class="text-[10.5px] text-navy-700/50 mt-3">Vista previa ilustrativa. El diseño final puede variar.</p>
           </article>
 
           <!-- Experiencia -->
           <article class="md:col-span-2 rounded-3xl bg-lime-400 text-navy-950 p-6 relative overflow-hidden">
-            <div class="flex items-center gap-2">
-              <span class="w-10 h-10 rounded-xl bg-navy-950 text-lime-400 grid place-items-center">{{i:briefcase:fill class="w-5 h-5"}}</span>
-              <span class="w-10 h-10 rounded-xl bg-[#1D6F42] text-white grid place-items-center -ml-3 ring-4 ring-lime-400">{{i:microsoft-excel-logo:fill class="w-5 h-5"}}</span>
-              <span class="w-10 h-10 rounded-xl bg-[#F2C811] text-[#252423] grid place-items-center -ml-3 ring-4 ring-lime-400">{{i:chart-bar:fill class="w-5 h-5"}}</span>
-            </div>
-            <p class="font-display text-xl font-bold leading-snug mt-4">Experiencia práctica</p>
-            <p class="text-sm font-medium text-navy-950/75 mt-1 leading-relaxed">Con las herramientas que hoy demanda el mercado laboral.</p>
+            <span class="w-11 h-11 rounded-xl bg-navy-950 text-lime-400 grid place-items-center">{{i:briefcase:fill class="w-6 h-6"}}</span>
+            <p class="font-display text-xl font-bold leading-snug mt-4">Experiencia real en Dirección de Carrera</p>
+            <p class="text-sm font-medium text-navy-950/75 mt-1.5 leading-relaxed">Trabajo de verdad, con datos de verdad, desde la gestión de la Carrera de Economía.</p>
           </article>
 
-          <!-- Autoria -->
+          <!-- Habilidades -->
           <article class="md:col-span-2 rounded-3xl navy-stage text-white p-6 relative overflow-hidden">
-            <span class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 text-gold-400 grid place-items-center">{{i:pen-nib class="w-5 h-5"}}</span>
-            <p class="font-display text-xl font-bold leading-snug mt-4">Tu nombre en lo que publica el Centro</p>
-            <p class="text-sm text-navy-100/80 mt-1 leading-relaxed">Como autor o colaborador en sus productos.</p>
-            <p class="mt-4 pt-3 border-t border-white/10 font-mono text-[12px] text-navy-100/80 min-h-[20px]"><span id="credit"></span></p>
+            <div class="flex items-center gap-1.5">
+              <span class="w-11 h-11 rounded-xl bg-white grid place-items-center">{{logo:excel class="w-6 h-6"}}</span>
+              <span class="w-11 h-11 rounded-xl bg-white grid place-items-center">{{logo:powerbi class="w-6 h-6"}}</span>
+              <span class="w-11 h-11 rounded-xl bg-white grid place-items-center">{{logo:claude class="w-6 h-6"}}</span>
+              <span class="w-11 h-11 rounded-xl bg-white grid place-items-center">{{logo:antigravity class="w-6 h-6"}}</span>
+            </div>
+            <p class="font-display text-xl font-bold leading-snug mt-4">Un perfil que destaca</p>
+            <p class="text-sm text-navy-100/80 mt-1.5 leading-relaxed">Excel, Power BI e IA aplicados a datos económicos: lo que buscan hoy los empleadores.</p>
           </article>
         </div>
       </div>
@@ -485,7 +505,7 @@
             </div>
             <div class="relative pt-7 pb-5 text-center">
               <p class="guest-name font-display text-[2.6rem] sm:text-5xl font-bold text-[#1E1403] tracking-tight leading-none drop-shadow-[0_1px_0_rgba(255,255,255,0.7)] break-words">Rosita</p>
-              <p class="text-[12px] font-extrabold text-gold-900 tracking-[0.08em] uppercase mt-3">Área de Análisis de Datos · CEAN</p>
+              <p class="text-[12px] font-extrabold text-gold-900 tracking-[0.08em] uppercase mt-3">Área de Análisis de Datos</p>
               <p class="text-[11px] font-bold text-gold-800 mt-1">Dirección de Carrera de Economía, UAGRM</p>
               <div id="barcode" class="barcode mx-auto mt-5 h-9 flex items-stretch justify-center gap-[2px] opacity-80" aria-hidden="true"></div>
             </div>
@@ -505,13 +525,13 @@
       </div>
 
       <footer class="border-t border-white/10 py-5 px-4 text-center">
-        <p class="text-xs font-semibold text-navy-100/50">CEAN · Dirección de Carrera de Economía · UAGRM</p>
+        <p class="text-xs font-semibold text-navy-100/50">Dirección de Carrera de Economía · FCEE · UAGRM</p>
       </footer>
     </section>
   </main>
 
   <script>
-    window.INVITE = { defaultName: "Rosita", areaLong: "Área de Análisis de Datos (CEAN)", whatsapp: "59175411570" };
+    window.INVITE = { defaultName: "Rosita", areaLong: "Área de Análisis de Datos", whatsapp: "59175411570" };
   </script>
   <script>{{COMMON_JS}}</script>
   <script>
@@ -741,7 +761,7 @@
       Invite.observeReveal(main);
       initTransformer();
       initTools();
-      initCredit();
+      initCerts();
       $$("[data-count]").forEach((el) => Invite.onceVisible(el, Invite.countUp, { threshold: 0.6 }));
       buildBarcode();
       Invite.initPass($("#pass"));
@@ -761,12 +781,12 @@
       const vals = [42, 47, 45, 52, 56, 61];
       const messy = ["ene ; 42", "Feb,47 ", " MAR 45.0", "abr-52", "may  56?", "JUN;61"];
       const caps = [
-        ["Recopilar y actualizar series", "Reúnes series estadísticas de fuentes oficiales y las mantienes al día."],
-        ["Limpiar, ordenar y procesar", "Conviertes datos desordenados en bases limpias y listas para analizar."],
-        ["Cuadros, gráficos y tableros", "Construyes visualizaciones y tableros interactivos de indicadores."],
-        ["Boletín estadístico", "Apoyas la elaboración del boletín estadístico del Centro."],
-        ["Datos para la investigación", "Das soporte de datos a la Bitácora Económica y a otros proyectos de investigación."]
+        ["Recopila datos", "Actualizas series estadísticas económicas, locales y nacionales, desde fuentes oficiales."],
+        ["Procesa y ordena", "Conviertes datos desordenados en bases limpias y listas para analizar."],
+        ["Crea cuadros y tableros", "Visualizas los indicadores clave en Excel y Power BI."],
+        ["Apoya la investigación", "Tus datos y gráficos llegan a la Bitácora Económica, la investigación estudiantil de la Carrera."]
       ];
+      const N = caps.length;
       let cur = -1, auto = true, timer = 0, visible = false;
       const DUR = 3600;
 
@@ -787,11 +807,6 @@
             const h = (vals[i] / 61) * mh;
             return { x: pad + 4 + i * slot + (slot - bw) / 2, y: base - h, w: bw, h, r: 8, rot: 0, bg: i === 5 ? "#D4AF37" : "#A1C945", bd: "transparent" };
           }
-          if (s === 3) {
-            const x0 = W * 0.56, area = W - pad - 12 - x0, slot = area / 6, bw = slot * 0.62, base = H - pad - 30, mh = H * 0.5;
-            const h = (vals[i] / 61) * mh;
-            return { x: x0 + i * slot + (slot - bw) / 2, y: base - h, w: bw, h, r: 5, rot: 0, bg: i === 5 ? "#D4AF37" : "#98C72B", bd: "transparent" };
-          }
           const area = Math.min(150, W * 0.42), x0 = (W - area) / 2, slot = area / 6, bw = slot * 0.62, base = H - pad - 26, mh = H * 0.36;
           const h = (vals[i] / 61) * mh;
           return { x: x0 + i * slot + (slot - bw) / 2, y: base - h, w: bw, h, r: 4, rot: 0, bg: i === 5 ? "#D4AF37" : "#193251", bd: "transparent" };
@@ -800,14 +815,12 @@
 
       function linkLines() {
         const W = stage.clientWidth, H = stage.clientHeight;
-        const cards = $$(".ln-card", stage);
+        const card = $(".ln-card", stage);
         const sr = stage.getBoundingClientRect();
+        const r = card.getBoundingClientRect();
         const from = [W / 2, H - 14 - 26 - H * 0.36 - 8];
-        [$("#ln1"), $("#ln2")].forEach((ln, i) => {
-          const r = cards[i].getBoundingClientRect();
-          const to = [r.left - sr.left + r.width / 2, r.bottom - sr.top + 4];
-          ln.setAttribute("d", `M${from[0]} ${from[1]} C ${from[0]} ${from[1] - 30}, ${to[0]} ${to[1] + 30}, ${to[0]} ${to[1]}`);
-        });
+        const to = [W / 2, r.bottom - sr.top + 4];
+        $("#ln1").setAttribute("d", `M${from[0]} ${from[1]} L ${to[0]} ${to[1]}`);
       }
 
       function apply(s) {
@@ -831,10 +844,8 @@
           }
           d.querySelector(".dm-axis").textContent = months[i];
         });
-        const bul = ovs[0];
-        bul.style.inset = "14px";
         ovs.forEach((o) => o.classList.toggle("is-on", Number(o.dataset.ov) === s));
-        if (s === 4) requestAnimationFrame(linkLines);
+        if (s === 3) requestAnimationFrame(linkLines);
       }
 
       function go(s, fromUser) {
@@ -860,16 +871,16 @@
         bar.style.removeProperty("transform");
         bar.style.setProperty("--dur", DUR + "ms");
         bar.classList.add("is-run");
-        timer = setTimeout(() => go((cur + 1) % 5), DUR);
+        timer = setTimeout(() => go((cur + 1) % N), DUR);
       }
 
       btns.forEach((b, i) => b.addEventListener("click", () => go(i, true)));
       $("#steps").addEventListener("keydown", (e) => {
         if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-        const n = (cur + (e.key === "ArrowRight" ? 1 : -1) + 5) % 5;
+        const n = (cur + (e.key === "ArrowRight" ? 1 : -1) + N) % N;
         go(n, true); btns[n].focus();
       });
-      $("#step-next").addEventListener("click", () => go((cur + 1) % 5, true));
+      $("#step-next").addEventListener("click", () => go((cur + 1) % N, true));
       new ResizeObserver(() => { if (cur >= 0) { dms.forEach((d) => (d.style.transition = "none")); apply(cur); void stage.offsetWidth; dms.forEach((d) => (d.style.transition = "")); } }).observe(stage);
       if ("IntersectionObserver" in window) {
         new IntersectionObserver((es) => es.forEach((e) => { visible = e.isIntersecting; if (visible) schedule(); else { clearTimeout(timer); bar.classList.remove("is-run"); } }), { threshold: 0.55 }).observe(stage);
@@ -904,26 +915,43 @@
       $("#tools-next").addEventListener("click", () => to(active + 1));
     }
 
-    /* Linea de credito que se escribe sola */
-    function initCredit() {
-      const el = $("#credit");
-      const text = `Elaborado por CEAN. Colaboración: ${name}`;
-      if (Invite.REDUCED) { el.textContent = text; return; }
-      Invite.onceVisible(el, () => {
-        el.classList.add("caret");
-        let i = 0;
-        (function type() {
-          el.textContent = text.slice(0, ++i);
-          if (i < text.length) setTimeout(type, 38 + Math.random() * 40);
-          else setTimeout(() => el.classList.remove("caret"), 1600);
-        })();
-      }, { threshold: 1 });
+    /* Certificaciones: una delante de la otra; se alternan al tocar */
+    function initCerts() {
+      const certs = $$("#certs .cert");
+      let front = 0;
+      function paint() {
+        certs.forEach((c, i) => {
+          const on = i === front;
+          c.classList.toggle("is-front", on);
+          c.classList.toggle("is-back", !on);
+          c.style.zIndex = on ? "2" : "1";
+          c.setAttribute("aria-hidden", String(!on));
+        });
+      }
+      let busy = false;
+      function swap() {
+        if (busy) return;
+        busy = true;
+        const leaving = certs[front];
+        front = (front + 1) % certs.length;
+        if (Invite.REDUCED) { paint(); busy = false; return; }
+        leaving.animate([
+          { transform: "none" },
+          { transform: "translate(-34%, 10px) rotate(-7deg)", offset: 0.45 },
+          { transform: "translate(14px, -12px) rotate(2.5deg) scale(0.95)" }
+        ], { duration: 640, easing: "cubic-bezier(0.77, 0, 0.175, 1)" });
+        setTimeout(paint, 290);
+        setTimeout(() => { busy = false; }, 640);
+      }
+      paint();
+      $("#cert-swap").addEventListener("click", swap);
+      certs.forEach((c) => c.addEventListener("click", () => { if (c.classList.contains("is-front")) swap(); }));
     }
 
     /* Codigo de barras generado a partir del nombre */
     function buildBarcode() {
       const bc = $("#barcode");
-      const seed = (name + "CEAN2027").split("").map((c) => c.charCodeAt(0));
+      const seed = (name + "DATOS2027").split("").map((c) => c.charCodeAt(0));
       let html = "";
       seed.forEach((n, i) => {
         for (let b = 0; b < 3; b++) {

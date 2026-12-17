@@ -29,6 +29,20 @@ function icons(html) {
   });
 }
 
+// {{logo:nombre class="..."}}: logotipos oficiales de src/logos. Cada copia
+// recibe ids propios para que los degradados no choquen entre si.
+let logoCount = 0;
+function logos(html) {
+  return html.replace(/\{\{logo:([a-z0-9-]+)((?:\s+[a-z-]+="[^"]*")*)\s*\}\}/g, (_, name, attrs) => {
+    const file = join(SRC, "logos", `${name}.svg`);
+    if (!existsSync(file)) throw new Error(`Logo no encontrado: ${name}`);
+    const n = ++logoCount;
+    let svg = readFileSync(file, "utf8").trim();
+    svg = svg.replace(/id="([^"]+)"/g, `id="$1-l${n}"`).replace(/url\(#([^)]+)\)/g, `url(#$1-l${n})`).replace(/href="#([^"]+)"/g, `href="#$1-l${n}"`);
+    return svg.replace("<svg", `<svg${attrs} aria-hidden="true" focusable="false"`);
+  });
+}
+
 const commonCss = readFileSync(join(SRC, "common.css"), "utf8");
 const commonJs = readFileSync(join(SRC, "common.js"), "utf8");
 
@@ -36,7 +50,7 @@ for (const page of PAGES) {
   if (!existsSync(join(SRC, page.src))) { console.log(`omitida: ${page.src}`); continue; }
   let html = readFileSync(join(SRC, page.src), "utf8");
   html = html.replace("{{COMMON_CSS}}", () => commonCss).replace("{{COMMON_JS}}", () => commonJs);
-  html = icons(html);
+  html = logos(icons(html));
 
   const tmpHtml = join(TMP, page.out);
   writeFileSync(tmpHtml, html);
