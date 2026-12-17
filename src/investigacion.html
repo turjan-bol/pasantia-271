@@ -390,7 +390,7 @@
               <span class="mt-auto font-display text-[14px] sm:text-base font-bold leading-tight">Lo que aprenderás</span>
             </a>
             <a href="#recibiras" class="idx press lift-hover rounded-2xl min-h-[118px] bg-white/[0.07] border border-gold-400/40 p-3 sm:p-4 flex flex-col gap-2.5">
-              <span class="flex items-center justify-between gap-2"><span class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-700 text-gold-900 grid place-items-center">{{i:certificate:fill class="w-5 h-5"}}</span><span class="font-display text-[1.9rem] font-bold leading-none text-white/90 tabular-nums">2</span></span>
+              <span class="flex items-center justify-between gap-2"><span class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-700 text-gold-900 grid place-items-center">{{i:certificate:fill class="w-5 h-5"}}</span><span class="font-display text-[1.9rem] font-bold leading-none text-white/90 tabular-nums">3</span></span>
               <span class="mt-auto font-display text-[14px] sm:text-base font-bold leading-tight">Lo que recibirás</span>
             </a>
           </div>
@@ -449,6 +449,8 @@
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white text-[12.5px] font-bold text-navy-800">{{i:chalkboard-teacher class="w-4 h-4 text-lime-700"}} Atención al docente</span>
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white text-[12.5px] font-bold text-navy-800">{{i:envelope-simple class="w-4 h-4 text-lime-700"}} Mensajería</span>
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white text-[12.5px] font-bold text-navy-800">{{i:calendar-star class="w-4 h-4 text-lime-700"}} Actividades de la Carrera</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white text-[12.5px] font-bold text-navy-800">{{i:door-open class="w-4 h-4 text-lime-700"}} Registro de préstamo de aulas</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white text-[12.5px] font-bold text-navy-800">{{i:shield-check class="w-4 h-4 text-lime-700"}} Cuidado del módulo</span>
             </div>
           </article>
         </div>
@@ -601,7 +603,7 @@
             <span class="mask-up"><span>Lo que</span></span>
             <span class="mask-up l2"><span>recibirás</span></span>
           </h2>
-          <p class="text-[15px] text-navy-700/80 leading-relaxed mt-4 max-w-[42ch]">Dos certificaciones y experiencia real que respaldan tu semestre. Desliza las tarjetas para verlas.</p>
+          <p class="text-[15px] text-navy-700/80 leading-relaxed mt-4 max-w-[42ch]">Un certificado de pasantía por 200 horas, dos certificaciones y experiencia real que respaldan tu semestre. Desliza las tarjetas para verlas.</p>
           <div class="hidden md:flex items-center gap-2.5 mt-7">
             <button type="button" class="deck-prev press w-11 h-11 rounded-full bg-white border border-navy-100 text-navy-800 grid place-items-center shadow-sm" aria-label="Anterior">{{i:arrow-left:bold class="w-4 h-4"}}</button>
             <button type="button" class="deck-next press w-11 h-11 rounded-full bg-navy-800 text-white grid place-items-center shadow-md shadow-navy-800/25" aria-label="Siguiente">{{i:arrow-right:bold class="w-4 h-4"}}</button>
@@ -610,6 +612,20 @@
 
         <div data-reveal="fade">
           <div id="deck" class="deck mx-auto max-w-[420px]" aria-roledescription="carrusel" aria-label="Certificados">
+            <!-- 0 -->
+            <article class="deck-card bg-white card-shadow p-6 flex flex-col" aria-label="Certificado de pasantía por 200 horas">
+              <span class="cert-frame"></span>
+              <div class="flex items-center justify-between relative">
+                <span class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-400 to-gold-700 text-gold-900 grid place-items-center shadow-md shadow-gold-700/30">{{i:seal-check:fill class="w-6 h-6"}}</span>
+                <span class="px-2.5 py-1 rounded-full bg-navy-800 text-gold-200 text-[11px] font-extrabold">Certificado</span>
+              </div>
+              <p class="mt-5 text-[11px] font-semibold text-navy-700/70">Certificado de pasantía</p>
+              <p class="font-display font-bold text-navy-800 tracking-tight leading-none flex items-baseline gap-2"><span class="text-[3rem] tabular-nums">200</span><span class="text-[1.5rem]">horas</span></p>
+              <p class="mt-2 text-sm text-navy-700/80 leading-relaxed">Avala tu pasantía en la Dirección de Carrera de Economía.</p>
+              <div class="mt-auto pt-3 border-t border-navy-100 flex items-center justify-between text-[11px] font-semibold text-navy-700/60">
+                <span>Otorgado a <span class="guest-name text-navy-800 font-bold">Nicol</span></span><span class="font-mono">1/2027</span>
+              </div>
+            </article>
             <!-- 1 -->
             <article class="deck-card bg-white card-shadow p-6 flex flex-col" aria-label="Certificación Office nivel básico">
               <span class="cert-frame"></span>

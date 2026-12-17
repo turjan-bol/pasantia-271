@@ -1,0 +1,218 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "nicol-economia.vercel.app"
+        }
+      ],
+      "destination": "/i/nicol.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "katherine-economia.vercel.app"
+        }
+      ],
+      "destination": "/i/katherine.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "walker-economia.vercel.app"
+        }
+      ],
+      "destination": "/i/walker.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "andrea-economia.vercel.app"
+        }
+      ],
+      "destination": "/i/andrea.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "paula-economia.vercel.app"
+        }
+      ],
+      "destination": "/i/paula.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "belen-economia.vercel.app"
+        }
+      ],
+      "destination": "/i/belen.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "camila-economia.vercel.app"
+        }
+      ],
+      "destination": "/i/camila.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "cynthia-economia.vercel.app"
+        }
+      ],
+      "destination": "/i/cynthia.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "aldana-economia.vercel.app"
+        }
+      ],
+      "destination": "/i/aldana.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "emelie-economia.vercel.app"
+        }
+      ],
+      "destination": "/i/emelie.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "christopher-economia.vercel.app"
+        }
+      ],
+      "destination": "/i/christopher.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "carla-economia.vercel.app"
+        }
+      ],
+      "destination": "/i/carla.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "eliana-economia.vercel.app"
+        }
+      ],
+      "destination": "/i/eliana.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "lorenzo-economia.vercel.app"
+        }
+      ],
+      "destination": "/i/lorenzo.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "keysi-economia.vercel.app"
+        }
+      ],
+      "destination": "/i/keysi.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "kristell-economia.vercel.app"
+        }
+      ],
+      "destination": "/i/kristell.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "rosita-economia.vercel.app"
+        }
+      ],
+      "destination": "/i/rosita.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "angeline-economia.vercel.app"
+        }
+      ],
+      "destination": "/i/angeline.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "yanise-economia.vercel.app"
+        }
+      ],
+      "destination": "/i/yanise.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "monserrat-economia.vercel.app"
+        }
+      ],
+      "destination": "/i/monserrat.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "kristel-economia.vercel.app"
+        }
+      ],
+      "destination": "/i/kristell.html"
+    },
+    {
+      "source": "/",
+      "destination": "/plantilla.html"
+    }
+  ]
+}
