@@ -24,10 +24,9 @@ const html = `<!DOCTYPE html>
     background:radial-gradient(closest-side,rgba(246,226,122,.20),rgba(212,175,55,.07) 55%,transparent);filter:blur(6px)}
   .frame{position:absolute;inset:28px;border-radius:40px;border:1.5px solid rgba(246,226,122,.22)}
 
-  .top{position:absolute;left:72px;right:72px;top:68px;display:flex;align-items:center;justify-content:space-between}
-  .brand{display:flex;align-items:center;gap:16px}
-  .brand-ico{width:60px;height:60px;border-radius:17px;background:#0A1626;color:#A1C945;border:1.5px solid rgba(161,201,69,.45);display:grid;place-items:center}
-  .brand-ico svg{width:32px;height:32px}
+  .top{position:absolute;left:64px;right:72px;top:52px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:18px}
+  .brand-logo{width:108px;height:108px;display:block;filter:drop-shadow(0 8px 14px rgba(3,8,16,.5))}
   .brand div b{display:block;font-family:"Space Grotesk";font-size:25px;font-weight:700;letter-spacing:-.01em;line-height:1.1}
   .brand div span{display:block;font-size:18px;font-weight:600;color:rgba(229,236,244,.68);margin-top:3px}
   .term{font-family:"JetBrains Mono";font-size:19px;font-weight:700;color:#FFF3B8;padding:10px 18px;border-radius:999px;
@@ -39,17 +38,17 @@ const html = `<!DOCTYPE html>
     box-shadow:0 10px 26px -12px rgba(212,175,55,.7),inset 0 1px 0 rgba(255,255,255,.6)}
   .badge svg{width:20px;height:20px}
 
-  .env{position:absolute;left:50%;top:262px;width:520px;height:333px;margin-left:-260px;transform:rotate(-3deg)}
+  .env{position:absolute;left:50%;top:262px;width:520px;height:333px;margin-left:-260px}
   .env-shadow{position:absolute;left:7%;right:7%;bottom:-40px;height:40px;background:radial-gradient(ellipse at center,rgba(4,10,20,.6),transparent 70%);filter:blur(6px)}
   .env-back{position:absolute;inset:0;border-radius:22px;background:linear-gradient(175deg,#0F223A,#193251);
     box-shadow:0 40px 70px -30px rgba(0,0,0,.75),inset 0 0 0 1.5px rgba(255,255,255,.08)}
   .env svg.part{position:absolute;inset:0;width:100%;height:100%}
   .env .front{border-radius:22px}
   .env .flap{height:56%;border-radius:22px 22px 0 0;overflow:hidden;filter:drop-shadow(0 7px 7px rgba(4,10,20,.4))}
-  .seal{position:absolute;left:50%;top:56%;width:236px;height:236px;margin:-118px 0 0 -118px;transform:rotate(3deg);
-    filter:drop-shadow(0 12px 18px rgba(4,10,20,.6))}
-  .seal img{display:block;width:100%;height:100%}
-  .seal-ring{position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(246,226,122,.5)}
+  .seal{position:absolute;left:50%;top:56%;width:116px;height:116px;margin:-58px 0 0 -58px;filter:drop-shadow(0 7px 10px rgba(40,25,2,.55))}
+  .seal .ic{position:absolute;inset:0;display:grid;place-items:center;color:#5C3D0A}
+  .seal .ic svg{width:46px;height:46px}
+  .seal-ring{position:absolute;inset:-13px;border-radius:50%;border:2px solid rgba(246,226,122,.45)}
   .spark{position:absolute;color:#F6E27A}
   .spark svg{width:100%;height:100%}
 
@@ -70,7 +69,7 @@ const html = `<!DOCTYPE html>
   <div class="dots"></div><div class="glow"></div><div class="frame"></div>
 
   <div class="top">
-    <div class="brand"><span class="brand-ico">${ico("fill", "book-open-text")}</span>
+    <div class="brand"><img class="brand-logo" src="logo-economia.webp" alt="Logo de la Carrera de Economía, UAGRM">
       <div><b>Carrera de Economía</b><span>FCEE, UAGRM</span></div></div>
     <span class="term">Pasantías 1/2027</span>
   </div>
@@ -100,7 +99,9 @@ const html = `<!DOCTYPE html>
       <path d="M2 .5 L50 53 L98 .5" fill="none" stroke="#F6E27A" stroke-opacity=".45" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
     </svg>
     <div class="seal"><span class="seal-ring"></span>
-      <img src="logo-economia.webp" alt="Logo de la Carrera de Economía, UAGRM">
+      <svg viewBox="0 0 100 100" width="100%" height="100%"><defs><radialGradient id="sg" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FFF3B8"/><stop offset=".35" stop-color="#F6E27A"/><stop offset=".7" stop-color="#D4AF37"/><stop offset="1" stop-color="#8A6209"/></radialGradient></defs>
+        <path d="${SEAL}" fill="url(#sg)"/><circle cx="50" cy="50" r="31" fill="none" stroke="#5C3D0A" stroke-opacity=".35" stroke-width="1.6"/><circle cx="50" cy="50" r="35" fill="none" stroke="#FFF3B8" stroke-opacity=".55" stroke-width=".8"/></svg>
+      <span class="ic">${ico("fill", "star")}</span>
     </div>
   </div>
 
