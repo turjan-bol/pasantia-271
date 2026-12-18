@@ -20,7 +20,7 @@ const html = `<!DOCTYPE html>
     background:radial-gradient(900px 620px at 50% 36%,#23446D 0%,#193251 38%,#0F223A 70%,#0A1626 100%)}
   .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1.3px,transparent 1.6px);background-size:30px 30px;
     -webkit-mask-image:radial-gradient(620px 520px at 50% 40%,#000 0%,transparent 100%)}
-  .glow{position:absolute;left:50%;top:400px;width:760px;height:420px;margin-left:-380px;margin-top:-210px;border-radius:50%;
+  .glow{position:absolute;left:50%;top:392px;width:980px;height:520px;margin-left:-490px;margin-top:-260px;border-radius:50%;
     background:radial-gradient(closest-side,rgba(246,226,122,.20),rgba(212,175,55,.07) 55%,transparent);filter:blur(6px)}
   .frame{position:absolute;inset:28px;border-radius:40px;border:1.5px solid rgba(246,226,122,.22)}
 
@@ -33,12 +33,13 @@ const html = `<!DOCTYPE html>
   .term{font-family:"JetBrains Mono";font-size:19px;font-weight:700;color:#FFF3B8;padding:10px 18px;border-radius:999px;
     border:1.5px solid rgba(246,226,122,.4);background:rgba(255,255,255,.05)}
 
-  .badge{position:absolute;left:50%;top:186px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;white-space:nowrap;
+  .badge{position:absolute;left:50%;top:92px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;white-space:nowrap;
     padding:11px 24px;border-radius:999px;font-size:17px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#3A2504;
     background:linear-gradient(100deg,#B8860B 0%,#F6E27A 30%,#FFF3B8 50%,#F6E27A 70%,#B8860B 100%);
     box-shadow:0 10px 26px -12px rgba(212,175,55,.7),inset 0 1px 0 rgba(255,255,255,.6)}
   .badge svg{width:20px;height:20px}
 
+  .logo{position:absolute;left:50%;top:176px;width:820px;margin-left:-410px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
   .env{position:absolute;left:50%;top:262px;width:520px;height:333px;margin-left:-260px;transform:rotate(-3deg)}
   .env-shadow{position:absolute;left:7%;right:7%;bottom:-40px;height:40px;background:radial-gradient(ellipse at center,rgba(4,10,20,.6),transparent 70%);filter:blur(6px)}
   .env-back{position:absolute;inset:0;border-radius:22px;background:linear-gradient(175deg,#0F223A,#193251);
@@ -53,64 +54,30 @@ const html = `<!DOCTYPE html>
   .spark{position:absolute;color:#F6E27A}
   .spark svg{width:100%;height:100%}
 
-  .lead{position:absolute;left:0;right:0;top:648px;text-align:center;font-family:"Space Grotesk";font-size:38px;font-weight:500;color:rgba(229,236,244,.82);letter-spacing:-.01em}
+  .lead{position:absolute;left:0;right:0;top:668px;text-align:center;font-family:"Space Grotesk";font-size:38px;font-weight:500;color:rgba(229,236,244,.82);letter-spacing:-.01em}
   .lead b{color:#fff;font-weight:700}
-  .head{position:absolute;left:0;right:0;top:700px;text-align:center;font-family:"Space Grotesk";font-size:96px;font-weight:700;letter-spacing:-.035em;line-height:1}
+  .head{position:absolute;left:0;right:0;top:718px;text-align:center;font-family:"Space Grotesk";font-size:96px;font-weight:700;letter-spacing:-.035em;line-height:1}
   .head .ti{position:relative;color:#A1C945;white-space:nowrap}
   .head .ti svg{position:absolute;left:-2%;bottom:-24px;width:104%;height:22px}
 
-  .cta{position:absolute;left:50%;top:880px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;white-space:nowrap;
+  .cta{position:absolute;left:50%;top:888px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;white-space:nowrap;
     padding:14px 34px 14px 14px;border-radius:999px;background:#fff;color:#0F223A;font-size:28px;font-weight:800;letter-spacing:-.01em;
     box-shadow:0 20px 40px -18px rgba(0,0,0,.6)}
   .cta i{width:56px;height:56px;border-radius:999px;background:#A1C945;display:grid;place-items:center;color:#0A1626}
   .cta i svg{width:30px;height:30px}
-  .foot{position:absolute;left:0;right:0;bottom:62px;text-align:center;font-size:19px;font-weight:600;color:rgba(229,236,244,.55)}
+  .foot{position:absolute;left:0;right:0;bottom:58px;text-align:center;font-size:19px;font-weight:600;color:rgba(229,236,244,.55)}
 </style></head>
 <body><div class="card">
   <div class="dots"></div><div class="glow"></div><div class="frame"></div>
 
-  <div class="top">
-    <div class="brand"><span class="brand-ico">${ico("fill", "book-open-text")}</span>
-      <div><b>Carrera de Economía</b><span>FCEE, UAGRM</span></div></div>
-    <span class="term">Pasantías 1/2027</span>
-  </div>
-
   <div class="badge">${ico("fill", "sparkle")}Invitación especial</div>
-
-  <span class="spark" style="left:200px;top:300px;width:34px;height:34px;opacity:.9">${ico("fill", "sparkle")}</span>
-  <span class="spark" style="left:852px;top:268px;width:24px;height:24px;opacity:.7">${ico("fill", "sparkle")}</span>
-  <span class="spark" style="left:870px;top:548px;width:30px;height:30px;opacity:.8">${ico("fill", "sparkle")}</span>
-  <span class="spark" style="left:178px;top:560px;width:18px;height:18px;opacity:.55">${ico("fill", "sparkle")}</span>
-
-  <div class="env">
-    <div class="env-shadow"></div><div class="env-back"></div>
-    <svg class="part front" viewBox="0 0 100 64" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="s1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#23446D"/><stop offset="1" stop-color="#193251"/></linearGradient>
-        <linearGradient id="s2" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#23446D"/><stop offset="1" stop-color="#193251"/></linearGradient>
-        <linearGradient id="s3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2E5687"/><stop offset="1" stop-color="#23446D"/></linearGradient>
-      </defs>
-      <path d="M0 0 L50 35 L0 64 Z" fill="url(#s1)"/><path d="M100 0 L50 35 L100 64 Z" fill="url(#s2)"/>
-      <path d="M0 64 L50 29 L100 64 Z" fill="url(#s3)"/>
-      <path d="M0 64 L50 29 L100 64" fill="none" stroke="#F6E27A" stroke-opacity=".35" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-    </svg>
-    <svg class="part flap" viewBox="0 0 100 56" preserveAspectRatio="none">
-      <defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2E5687"/><stop offset="1" stop-color="#23446D"/></linearGradient></defs>
-      <path d="M0 0 H100 L50 56 Z" fill="url(#fl)"/>
-      <path d="M2 .5 L50 53 L98 .5" fill="none" stroke="#F6E27A" stroke-opacity=".45" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-    </svg>
-    <div class="seal"><span class="seal-ring"></span>
-      <svg viewBox="0 0 100 100" width="100%" height="100%"><defs><radialGradient id="sg" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FFF3B8"/><stop offset=".35" stop-color="#F6E27A"/><stop offset=".7" stop-color="#D4AF37"/><stop offset="1" stop-color="#8A6209"/></radialGradient></defs>
-        <path d="${SEAL}" fill="url(#sg)"/><circle cx="50" cy="50" r="31" fill="none" stroke="#5C3D0A" stroke-opacity=".35" stroke-width="1.6"/><circle cx="50" cy="50" r="35" fill="none" stroke="#FFF3B8" stroke-opacity=".55" stroke-width=".8"/></svg>
-      <span class="ic">${ico("fill", "book-open-text")}</span>
-    </div>
-  </div>
+  <img class="logo" src="logo-eco.svg" alt="Logo de la Carrera de Economía">
 
   <p class="lead">La <b>Carrera de Economía</b> tiene</p>
   <h1 class="head">algo especial <span class="ti">para ti.<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M4 14 C 50 4, 120 3, 196 11" fill="none" stroke="#D4AF37" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
 
-  <div class="cta"><i>${ico("bold", "link-simple")}</i>Abre el enlace de tu invitación</div>
-  <p class="foot">Dirección de Carrera de Economía</p>
+  <div class="cta"><i>${ico("fill", "envelope-simple-open")}</i>Abre el enlace de tu invitación</div>
+  <p class="foot">Pasantías 1/2027 · FCEE, UAGRM</p>
 </div></body></html>`;
 
 writeFileSync("difusion/imagen-whatsapp.html", html);
