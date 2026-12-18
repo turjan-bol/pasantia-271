@@ -31,8 +31,9 @@ crea la carpeta `publicar/`, que es lo que se despliega en el proyecto `invitaci
 | 16 | Rosita | Rosita | Análisis de Datos | https://rosita-economia.vercel.app |
 | 17 | Angeline | Angeline | Análisis de Datos | https://angeline-economia.vercel.app |
 | 18 | Kristell | Kristell | Marketing | https://kristell-economia.vercel.app |
+| 19 | Mónica | Mónica | Marketing | https://monica-economia.vercel.app |
 
-Resumen: 6 de Investigación y Administración, 10 de Marketing, 2 de Análisis de Datos.
+Resumen: 6 de Investigación y Administración, 11 de Marketing, 2 de Análisis de Datos.
 
 - `kristel-economia.vercel.app` (enlace anterior) también abre la invitación de Kristell.
 - `belen-economia.vercel.app` antes era de Marketing; ahora abre la de Investigación y Administración.

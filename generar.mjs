@@ -27,6 +27,7 @@ const PERSONAS = [
   ["lorenzo", "Lorenzo", "mkt", true],
   ["keysi", "Keysi", "mkt"],
   ["kristell", "Kristell", "mkt"],
+  ["monica", "Mónica", "mkt"],
   ["rosita", "Rosita", "datos"],
   ["angeline", "Angeline", "datos"],
   // Enlaces de la prueba anterior que se mantienen activos
