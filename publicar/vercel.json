@@ -205,6 +205,16 @@
       "has": [
         {
           "type": "host",
+          "value": "telma-economia.vercel.app"
+        }
+      ],
+      "destination": "/i/telma.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
           "value": "yanise-economia.vercel.app"
         }
       ],
