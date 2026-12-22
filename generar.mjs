@@ -17,6 +17,7 @@ const PERSONAS = [
   ["andrea", "Andrea", "adm"],
   ["paula", "Paula", "adm"],
   ["belen", "Belén", "adm"],
+  ["roger", "Roger", "adm"],
   ["camila", "Camila", "mkt"],
   ["cynthia", "Cynthia", "mkt"],
   ["aldana", "Aldana", "mkt"],
